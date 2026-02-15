@@ -1,68 +1,293 @@
 body{
     display: flex;
-    justify-content: center;
-    align-items: center;
+    
     min-height: 100vh;    
     margin: 0;
     
-    background-image: url(../img/pistas_de_tenis_y_padel_para_usarla.jpeg);
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
     background-attachment: fixed;
+    box-sizing: border-box;
+    flex-direction: column;
 
-    font-family: system-ui;
+}
 
+header{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    position: fixed;
+
+     
+    color: white;
+    gap: 140px;
+
+    padding: 20px;
+    background-color: #1C1C1C;
+    min-height: 60px;
+    height: auto;
+    width: 100%;
+    font-weight: bold;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    
     
 }
 
-#formulario{
+#iconoMenu {
+    display: none;
+    cursor: pointer;
+}
+
+#navegacion {
     display: flex;
-    flex-direction: column;
+    gap: 140px; 
     align-items: center;
-    justify-content: center;
+}
 
-    background-color: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(2px);
+@media (max-width: 1200px) {
+    #navegacion {
+        display: none;
+    }
 
+    #iconoMenu {
+        display: block;
+        fill: white;
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 70px;
+        gap: 0;
+    }
+}
+
+
+#logo{
+    width: 100px;
+    height: 100px;
     border-radius: 20px;
-    width: 400px;
-    height: auto;
-    padding: 40px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
 }
 
-#texto{
+
+
+.enlace{
+    text-decoration: none;
+    color: white;
+    display: inline-block;
+    transition: 0.3s;
+
+}
+
+.enlace:hover {
+    color: #d4fc79; 
+    transform: scale(1.2);
+}
+
+
+
+#primeraParte{
     display: flex;
     align-items: center;
+    justify-content: space-between; 
+    flex-wrap: wrap;
+
+    padding: 40px;
+    background-color: #FFF2ED;
+    min-height: 400px;
+    height: auto;
+    margin-top: 140px;
+    
+    
+
 }
 
-form > div{
-    width: 100%;
-    margin-bottom: 20px;
+#textoTenis{
+    flex: 1; 
+    padding-right: 50px;
+    margin-left: 30px;
+}
+
+#tenis {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #0a2525; 
+    border-left: 5px solid #d4fc79; 
+    padding-left: 15px;
+    
+}
+
+#disfruta{
+    font-size: 1.2rem;
+}
+
+#imgtenis{
+    min-width: 400px;
+    max-width: 65%; 
+    height: auto;
+    border-radius: 15px; 
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+}
+
+#imgTenisDiv {
+    flex: 1; 
     display: flex;
-    flex-direction: column;
-    text-align: left;
+    justify-content: center; 
+}
+
+#segundaParte{
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    flex-wrap: wrap;
+    
+    padding: 40px;
+    background-color: #DFFFD6;
+    min-height: 400px;
+    height: auto;
+}
+
+#textoPadel{
+    flex: 1; 
+    padding-left: 50px;   
+    margin-right: 30px;
+}
+
+#padel {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #0a2525; 
+    border-right: 5px solid #fcbf79; 
+    
+    text-align: right;   
+    padding-right: 15px;  
+    padding-left: 0;
+    
+}
+
+#vive {
+    text-align: right;
+    font-size: 1.2rem;
+}
+
+@media (max-width: 900px) {
+   #primeraParte, #segundaParte, #terceraParte {
+        flex-direction: column; 
+        padding: 20px;         
+        min-height: auto;     
+
+    }
+    #segundaParte {
+        flex-direction: column-reverse;
+    }
+
+     
+    #textoTenis, #textoPadel {
+        padding: 0;
+        margin: 0 0 20px 0; 
+        width: 100%;
+    }
+
+    
+    #imgtenis, #imgfutbol {
+        min-width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+   
+}
+
+
+#terceraParte{
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    flex-wrap: wrap;
+
+    padding: 40px;
+    background-color: #E8F5E9;
+    min-height: 400px;
+    height: auto;
+    
 
 }
 
-label {
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-bottom: 8px;
-    color: #333;
+#textoFutbol{
+    flex: 1; 
+    padding-right: 50px;
+    margin-left: 30px;
+
 }
 
-input {
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    outline: none;
+#futbol {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #0a2525; 
+    border-left: 5px solid #d579fc; 
+    padding-left: 15px;
+    
 }
 
 
+#imgfutbol{
+    min-width: 400px;
+    max-width: 65%; 
+    height: auto;
+    border-radius: 15px; 
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+}
 
-#boton{
+#imgFutbolDiv {
+    flex: 1; 
+    display: flex;
+    justify-content: center; 
+}
+
+
+#boton1{
+    text-align: center;
+    width: 170px;
+    background-color: #4ee89b; 
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    
+
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    
+    width: 100%; 
+    max-width: 200px;
+    margin-bottom: 20px;
+    
+}
+
+#boton2{
+    text-align: center;
+    width: 170px;
+    background-color: #e8a54e; 
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    
+
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    
+    width: 100%; 
+    max-width: 200px;
+    
+}
+
+#boton3{
     text-align: center;
     width: 170px;
     background-color: #4e60e8; 
@@ -78,26 +303,83 @@ input {
     
     width: 100%; 
     max-width: 200px;
-    margin: 20px auto 0; 
+    margin-bottom: 20px;
+
     
 }
 
-#login{
-    height: 150px;
+#botondiv{
+    display: flex;
+    justify-content: flex-end;
+}
+
+
+#main-footer {
+    background-color: #1C1C1C; 
+    color: white;
+    padding: 60px 40px 30px 40px;
+    font-family: 'Lucida Sans', sans-serif;
+    margin-top: auto; 
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#footer-logo-img {
+    width: 80px;
     border-radius: 10px;
-
+    margin-bottom: 10px;
 }
 
-#logindiv{
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.footer-brand p {
+    font-size: 0.9rem;
+    color: #bbb;
 }
 
-#enlaces{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+.columnasFooter h3 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
 
-    margin-top: 10px;
+.columnasFooter ul {
+    list-style: none;
+    padding: 0;
+}
+
+.columnasFooter ul li {
+    margin-bottom: 10px;
+}
+
+.columnasFooter ul li a {
+    text-decoration: none;
+    color: #ddd;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+
+.columnasFooter ul li a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+
+#lineaDivisoria {
+    border: 0;
+    border-top: 1px solid #333;
+    margin: 40px 0 20px 0;
+}
+
+#finalFooter {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #777;
 }
