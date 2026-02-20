@@ -10,6 +10,7 @@ body{
     background-attachment: fixed;
     box-sizing: border-box;
     flex-direction: column;
+    
 
 }
 
@@ -17,19 +18,20 @@ header{
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     box-sizing: border-box;
     position: fixed;
 
      
     color: white;
-    gap: 140px;
-
+    gap: 60px;
     padding: 20px;
+
     background-color: #1C1C1C;
     min-height: 60px;
     height: auto;
     width: 100%;
+    z-index: 1000;
     font-weight: bold;
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     
@@ -43,7 +45,7 @@ header{
 
 #navegacion {
     display: flex;
-    gap: 140px; 
+    gap: 100px; 
     align-items: center;
 }
 
@@ -124,12 +126,13 @@ header{
     font-size: 1.2rem;
 }
 
-#imgtenis{
-    min-width: 400px;
-    max-width: 65%; 
+#imgtenis, #imgfutbol {
+    width: 70%;          
+    max-width: 550px;     
     height: auto;
     border-radius: 15px; 
     box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+    
 }
 
 #imgTenisDiv {
@@ -193,9 +196,8 @@ header{
 
     
     #imgtenis, #imgfutbol {
-        min-width: 100%;
+        min-width: 0;   
         max-width: 100%;
-        height: auto;
     }
 
    
@@ -230,15 +232,6 @@ header{
     border-left: 5px solid #d579fc; 
     padding-left: 15px;
     
-}
-
-
-#imgfutbol{
-    min-width: 400px;
-    max-width: 65%; 
-    height: auto;
-    border-radius: 15px; 
-    box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
 }
 
 #imgFutbolDiv {
@@ -314,7 +307,7 @@ header{
 }
 
 
-#main-footer {
+#pieDePagina {
     background-color: #1C1C1C; 
     color: white;
     padding: 60px 40px 30px 40px;
@@ -322,7 +315,7 @@ header{
     margin-top: auto; 
 }
 
-.footer-container {
+#footerDivPrincipal{
     display: flex;
     justify-content: space-around;
     flex-wrap: wrap;
@@ -331,13 +324,7 @@ header{
     margin: 0 auto;
 }
 
-#footer-logo-img {
-    width: 80px;
-    border-radius: 10px;
-    margin-bottom: 10px;
-}
-
-.footer-brand p {
+#finalFooter p {
     font-size: 0.9rem;
     color: #bbb;
 }
