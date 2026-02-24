@@ -102,16 +102,17 @@ header{
 
 
 #seccionFutbol{
+    background-color: #c2c2c2;
     margin-top: 140px;
     height: 600px;
-    background-color: #777;
+  
     color: white;
 
 }
 
 #texto{
     padding-top: 20px;
-    color: #1C1C1C;
+    color: black;
     text-align: center;
 }
 
@@ -126,12 +127,27 @@ header{
 }
 
 #infoTorneoFutbol{
-    padding: 20px 50px;
-    width: 40%;
-    background-color: #5e6c34;
-    display: flex; 
+    display: flex;    
     flex-direction: column;
+
+    gap: 20px;          
+
+    padding: 30px 70px;
+    width: 40%;
+    background-color: #5e6c34; 
+
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 1.2rem;
     
+}
+
+.iconos{
+    margin: 0;
+    
+}
+
+.iconos i{
+    margin-right: 15px;
 }
 
 
@@ -144,10 +160,85 @@ header{
     background-size: cover;
     background-position: center;     
     background-repeat: no-repeat;   
+        
+}
+
+
+
+
+
+
+#seccionPadel{
+    background-color: #979696;
+    height: 600px;
+  
+    color: white;
+
+}
+
+#textoPadel{
+    padding-top: 20px;
+
+    text-align: center;
+}
+
+#cajaTorneoPadel{
+    display: flex;
+    margin: 40px 100px;
+    height: 400px;
+    border-radius: 20px;
+    overflow: hidden;
+    
+    
+}
+
+#infoTorneoPadel{
+    display: flex;    
+    flex-direction: column;
+
+    gap: 20px;          
+
+    padding: 30px 70px;
+    width: 40%;
+    background-color: #0a4591; 
+
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 1.2rem;
+    
+}
+
+.iconos{
+    margin: 0;
+    
+}
+
+.iconos i{
+    margin-right: 15px;
+}
+
+.iconos svg  {
+    margin-right: 10px;
+}
+
+.iconos svg .st0 {
+    fill: #ffffff ;
+}
+
+
+#imagenTorneoPadel{
+    width: 60%;
+    height: 100%;
+    background-image: 
+        linear-gradient(to right, #0a4591 , rgba(212, 252, 121, 0) 60%), 
+        url('../img/copaPadel.jpg');
+    background-size: cover;
+    background-position: center;     
+    background-repeat: no-repeat;   
     
    
     
 }
+
 
 
 
