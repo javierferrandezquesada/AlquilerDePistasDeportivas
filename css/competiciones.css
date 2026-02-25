@@ -166,8 +166,6 @@ header{
 
 
 
-
-
 #seccionPadel{
     background-color: #979696;
     height: 600px;
@@ -241,6 +239,81 @@ header{
 
 
 
+
+#seccionTenis{
+    background-color: #6e6868;
+    height: 600px;
+  
+    color: white;
+
+}
+
+#textoTenis{
+    padding-top: 20px;
+
+    text-align: center;
+}
+
+#cajaTorneoTenis{
+    display: flex;
+    margin: 40px 100px;
+    height: 400px;
+    border-radius: 20px;
+    overflow: hidden;
+    
+    
+}
+
+#infoTorneoTenis{
+    display: flex;    
+    flex-direction: column;
+
+    gap: 20px;          
+
+    padding: 30px 70px;
+    width: 40%;
+    background-color: #833b1c; 
+
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 1.2rem;
+    
+}
+
+.iconos{
+    margin: 0;
+    
+}
+
+.iconos i{
+    margin-right: 15px;
+}
+
+#calendario{
+    margin-right: 10px
+}
+
+.iconos svg  {
+    margin-right: 10px;
+}
+
+.iconos svg .st0 {
+    fill: #ffffff ;
+}
+
+
+#imagenTorneoTenis{
+    width: 60%;
+    height: 100%;
+    background-image: 
+        linear-gradient(to right, #833b1c , rgba(212, 252, 121, 0) 60%), 
+        url('../img/RolandGarros.webp');
+    background-size: cover;
+    background-position: center;     
+    background-repeat: no-repeat;   
+    
+   
+    
+}
 
 
 
