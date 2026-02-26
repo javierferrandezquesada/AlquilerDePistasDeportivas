@@ -1,0 +1,237 @@
+body{
+    display: flex;
+    
+    min-height: 100vh;    
+    margin: 0;
+    
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    box-sizing: border-box;
+    flex-direction: column;
+    
+
+}
+
+header{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    box-sizing: border-box;
+    position: fixed;
+
+     
+    color: white;
+    gap: 60px;
+    padding: 20px;
+
+    background-color: #1C1C1C;
+    min-height: 60px;
+    height: auto;
+    width: 100%;
+    z-index: 1000;
+    font-weight: bold;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    
+    
+}
+
+#iconoMenu {
+    display: none;
+    cursor: pointer;
+}
+
+#navegacion {
+    display: flex;
+    gap: 100px; 
+    align-items: center;
+}
+
+@media (max-width: 1200px) {
+    #navegacion {
+        display: none;
+    }
+
+    #iconoMenu {
+        display: block;
+        fill: white;
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 70px;
+        gap: 0;
+    }
+}
+
+
+#logo{
+    width: 100px;
+    height: 100px;
+    border-radius: 20px;
+}
+
+
+
+.enlace{
+    text-decoration: none;
+    color: white;
+    display: inline-block;
+    transition: 0.3s;
+
+}
+
+.enlace:hover {
+    color: #d4fc79; 
+    transform: scale(1.2);
+}
+
+
+
+
+#seccionHistorial {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 40px 20px;
+    min-width: 100%;
+    min-height: 500px;
+    margin: 140px auto 50px auto;
+    background-color: #121212; 
+    box-sizing: border-box;
+}
+
+#seccionHistorial h1 {
+    text-align: center;
+    font-family: 'Lucida Sans', sans-serif;
+    margin-bottom: 40px;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+
+#tablaHistorial {
+    background-color: #1e1e1e;
+    width: 80%; 
+    max-width: 1000px;
+    border-collapse: collapse; 
+    font-family: 'Lucida Sans', sans-serif;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+#tablaHistorial th {
+    background-color: #1C1C1C;
+    color: #d4fc79; 
+    padding: 18px;
+    text-align: left;
+    border-bottom: 2px solid #333;
+    font-size: 0.9rem;
+}
+
+#tablaHistorial td {
+    padding: 15px;
+    border-bottom: 1px solid #333;
+    color: #ddd;
+    transition: 0.3s;
+}
+
+
+#tablaHistorial tbody tr:hover {
+    background-color: #252525;
+}
+
+
+
+
+@media (max-width: 768px) {
+    #tablaHistorial {
+        width: 100%;
+        font-size: 0.8rem;
+    }
+    
+    #tablaHistorial th, #tablaHistorial td {
+        padding: 10px 5px;
+    }
+}
+
+
+
+
+
+
+
+
+
+#pieDePagina {
+    background-color: #1C1C1C; 
+    color: white;
+    padding: 60px 40px 30px 40px;
+    font-family: 'Lucida Sans', sans-serif;
+    margin-top: -50px;
+}
+
+#footerDivPrincipal{
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#footer-logo-img {
+    width: 80px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+#finalFooter p {
+    font-size: 0.9rem;
+    color: #bbb;
+}
+
+.columnasFooter h3 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.columnasFooter ul {
+    list-style: none;
+    padding: 0;
+}
+
+.columnasFooter ul li {
+    margin-bottom: 10px;
+}
+
+.columnasFooter ul li a {
+    text-decoration: none;
+    color: #ddd;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+
+.columnasFooter ul li a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+
+#lineaDivisoria {
+    border: 0;
+    border-top: 1px solid #333;
+    margin: 40px 0 20px 0;
+}
+
+#finalFooter {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #777;
+}
