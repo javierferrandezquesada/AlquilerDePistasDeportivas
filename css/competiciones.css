@@ -90,233 +90,204 @@ header{
 }
 
 
-#futbol h1, #futbol p{
+#futbol h1, #futbol p {
     color: white;
     max-width: 800px;
     font-size: 1.5rem;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8); 
-
-
 }
 
-
-#seccionFutbol{
+#seccionFutbol {
     background-color: #c2c2c2;
     margin-top: 140px;
-    height: 600px;
-  
+    min-height: 600px;
+    height: auto;
     color: white;
-
 }
 
-#texto{
+#texto {
     padding-top: 20px;
     color: black;
     text-align: center;
 }
 
-#cajaTorneoFutbol{
+#cajaTorneoFutbol {
     display: flex;
+    flex-wrap: wrap;
     margin: 40px 100px;
-    height: 400px;
+    min-height: 400px;
+    height: auto;
     border-radius: 20px;
     overflow: hidden;
-    
-    
 }
 
-#infoTorneoFutbol{
+#infoTorneoFutbol {
     display: flex;    
     flex-direction: column;
-
     gap: 20px;          
-
     padding: 30px 70px;
-    width: 40%;
+    width: 45%;
     background-color: #5e6c34; 
-
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     font-size: 1.2rem;
-    
+    box-sizing: border-box;
 }
 
-.iconos{
-    margin: 0;
-    
-}
-
-.iconos i{
-    margin-right: 15px;
-}
-
-
-#imagenTorneoFutbol{
-    width: 60%;
-    height: 100%;
+#imagenTorneoFutbol {
+    width: 55%;
+    min-height: 300px;
+    background-color: #5e6c34; 
     background-image: 
         linear-gradient(to right, #5e6c34 , rgba(212, 252, 121, 0) 60%), 
         url('../img/Mundial.jpg');
-    background-size: cover;
+    background-size: 100%; 
     background-position: center;     
     background-repeat: no-repeat;   
-        
 }
 
-
-
-
-#seccionPadel{
+#seccionPadel {
     background-color: #979696;
-    height: 600px;
-  
+    min-height: 600px;
+    height: auto;
     color: white;
-
 }
 
-#textoPadel{
+#textoPadel {
     padding-top: 20px;
-
     text-align: center;
 }
 
-#cajaTorneoPadel{
+#cajaTorneoPadel {
     display: flex;
+    flex-wrap: wrap;
     margin: 40px 100px;
-    height: 400px;
+    min-height: 400px;
+    height: auto;
     border-radius: 20px;
     overflow: hidden;
-    
-    
 }
 
-#infoTorneoPadel{
+#infoTorneoPadel {
     display: flex;    
     flex-direction: column;
-
     gap: 20px;          
-
     padding: 30px 70px;
-    width: 40%;
+    width: 45%;
     background-color: #0a4591; 
-
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     font-size: 1.2rem;
-    
+    box-sizing: border-box;
 }
 
-.iconos{
-    margin: 0;
-    
-}
-
-.iconos i{
-    margin-right: 15px;
-}
-
-.iconos svg  {
-    margin-right: 10px;
-}
-
-.iconos svg .st0 {
-    fill: #ffffff ;
-}
-
-
-#imagenTorneoPadel{
-    width: 60%;
-    height: 100%;
+#imagenTorneoPadel {
+    width: 55%;
+    min-height: 300px;
+    background-color: #0a4591;
     background-image: 
         linear-gradient(to right, #0a4591 , rgba(212, 252, 121, 0) 60%), 
         url('../img/copaPadel.jpg');
-    background-size: cover;
-    background-position: center;     
+    background-size: 100%; 
+    background-position: center top;     
     background-repeat: no-repeat;   
-    
-   
-    
 }
 
-
-
-
-#seccionTenis{
+#seccionTenis {
     background-color: #6e6868;
-    height: 600px;
-  
+    min-height: 600px;
+    height: auto;
     color: white;
-
 }
 
-#textoTenis{
+#textoTenis {
     padding-top: 20px;
-
     text-align: center;
 }
 
-#cajaTorneoTenis{
+#cajaTorneoTenis {
     display: flex;
+    flex-wrap: wrap;
     margin: 40px 100px;
-    height: 400px;
+    min-height: 400px;
+    height: auto;
     border-radius: 20px;
     overflow: hidden;
-    
-    
 }
 
-#infoTorneoTenis{
+#infoTorneoTenis {
     display: flex;    
     flex-direction: column;
-
     gap: 20px;          
-
     padding: 30px 70px;
-    width: 40%;
+    width: 45%;
     background-color: #833b1c; 
-
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     font-size: 1.2rem;
-    
+    box-sizing: border-box;
 }
 
-.iconos{
-    margin: 0;
-    
-}
-
-.iconos i{
-    margin-right: 15px;
-}
-
-#calendario{
-    margin-right: 10px
-}
-
-.iconos svg  {
-    margin-right: 10px;
-}
-
-.iconos svg .st0 {
-    fill: #ffffff ;
-}
-
-
-#imagenTorneoTenis{
-    width: 60%;
-    height: 100%;
+#imagenTorneoTenis {
+    width: 55%;
+    min-height: 300px;
+    background-color: #833b1c;
     background-image: 
         linear-gradient(to right, #833b1c , rgba(212, 252, 121, 0) 60%), 
         url('../img/RolandGarros.webp');
-    background-size: cover;
+    background-size: 100%; 
     background-position: center;     
     background-repeat: no-repeat;   
-    
-   
-    
 }
 
+.iconos {
+    margin: 0;
+}
 
+.iconos i {
+    margin-right: 15px;
+}
 
+#calendario {
+    margin-right: 10px;
+}
+
+.iconos svg {
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+.iconos svg .st0 {
+    fill: #ffffff;
+}
+
+@media (max-width: 950px) {
+    #cajaTorneoFutbol, #cajaTorneoPadel, #cajaTorneoTenis {
+        margin: 20px 5%;
+        width: 90%;
+    }
+
+    #infoTorneoFutbol, #infoTorneoPadel, #infoTorneoTenis,
+    #imagenTorneoFutbol, #imagenTorneoPadel, #imagenTorneoTenis {
+        width: 100%;
+    }
+
+    #infoTorneoFutbol, #infoTorneoPadel, #infoTorneoTenis {
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    #imagenTorneoFutbol { 
+        background-image: linear-gradient(to bottom, #5e6c34, rgba(0,0,0,0) 60%), url('../img/Mundial.jpg'); 
+        background-size: cover;
+    }
+    #imagenTorneoPadel { 
+        background-image: linear-gradient(to bottom, #0a4591, rgba(0,0,0,0) 60%), url('../img/copaPadel.jpg'); 
+        background-size: cover;
+    }
+    #imagenTorneoTenis { 
+        background-image: linear-gradient(to bottom, #833b1c, rgba(0,0,0,0) 60%), url('../img/RolandGarros.webp'); 
+        background-size: cover;
+    }
+}
 
 
 
