@@ -134,6 +134,26 @@ header{
     box-sizing: border-box;
 }
 
+#botonFutbol{
+    text-align: center;
+    width: 170px;
+    background-color: #033c01; 
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    
+
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    
+    width: 100%; 
+    max-width: 200px;
+    margin-bottom: 20px;
+    
+}
+
 #imagenTorneoFutbol {
     width: 55%;
     min-height: 300px;
@@ -180,6 +200,26 @@ header{
     box-sizing: border-box;
 }
 
+#botonPadel{
+    text-align: center;
+    width: 170px;
+    background-color: #030561; 
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    
+
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    
+    width: 100%; 
+    max-width: 200px;
+    margin-bottom: 20px;
+    
+}
+
 #imagenTorneoPadel {
     width: 55%;
     min-height: 300px;
@@ -224,6 +264,26 @@ header{
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     font-size: 1.2rem;
     box-sizing: border-box;
+}
+
+#botonTenis{
+    text-align: center;
+    width: 170px;
+    background-color: #c06307; 
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    
+
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    
+    width: 100%; 
+    max-width: 200px;
+    margin-bottom: 20px;
+    
 }
 
 #imagenTorneoTenis {
