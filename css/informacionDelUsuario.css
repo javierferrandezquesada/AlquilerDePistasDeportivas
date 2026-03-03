@@ -11,6 +11,7 @@ body{
     box-sizing: border-box;
     flex-direction: column;
     
+    background-color: #0d0d0d;
 
 }
 
@@ -91,10 +92,11 @@ header{
 
 
 #primeraParte {
-    margin-top: 140px;
+    margin-top: 100px;
     width: 100%;
     display: flex;
     justify-content: center;
+    background-color: rgb(40, 38, 38);
 }
 
 .registro-contenedor {
@@ -102,9 +104,11 @@ header{
     flex-wrap: wrap;
     width: 100%;
     max-width: 1550px;
-    min-height: 600px;
-    background-color: #1a1a1a; 
+    min-height: auto;
     overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    padding-bottom: 30px;
+    padding-top: 30px;
 }
 
 
@@ -114,28 +118,41 @@ h2 {
     margin: 40px 0; 
     font-size: 2.2rem;
     text-align: center; 
-    text-transform: uppercase;
     letter-spacing: 2px;
+    max-height: 20px;
 }
 
 
 .registro-imagen {
-    flex: 1; 
+    flex: 1 1 400px; 
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: rgba(255, 255, 255, 0.02); 
 }
 
 .registro-imagen i {
-    font-size: 15rem; 
-    color: #333; 
+    width: 250px;
+    height: 250px;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    border-radius: 50%;
+    
+    color: #d4fc79;
+    font-size: 8rem;
+    
+    border: 3px solid #d4fc79;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    
+    
 }
 
 
 .registro-datos {
-    flex: 1; 
-    padding: 20px 60px 60px 60px; 
+    flex: 1 1 400px; 
+    padding: 20px 50px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -165,18 +182,33 @@ h2 {
     border-radius: 4px;
 }
 
-
 @media (max-width: 950px) {
-    .registro-imagen, .registro-datos {
-        flex: 0 0 100%; 
+    .registro-contenedor {
+        flex-direction: column; 
+        align-items: center;
     }
-    
+
+    .registro-imagen, .registro-datos {
+        flex: 1 1 auto;
+        width: 100%;
+        padding: 20px;
+    }
+
     .registro-imagen i {
-        font-size: 8rem;
+        width: 150px;
+        height: 150px;
+        font-size: 5rem;
+    }
+
+    .registro-datos {
+        padding: 20px 30px;
+    }
+
+    h2 {
+        font-size: 1.6rem;
         margin: 20px 0;
     }
 }
-
 
 
 
