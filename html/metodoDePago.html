@@ -3,9 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Métodos De Pago</title>
+    <title>Login</title>
+    <link rel="stylesheet" href="../css/metodoDePago.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
 </head>
 <body>
-    <p>Hola</p>
+    <div id="formulario"> 
+        <div id="texto">
+            <h2>Métodos De Pago</h2>
+        </div>
+
+        <div class="campoEntrada">
+            <span class="tituloMetodo">Pago por Cuenta Bancaria</span>
+            <a href="pagoCuenta.html" class="botonPago">
+                <i class="fa-solid fa-building-columns"></i> Pagar con Cuenta
+            </a>
+        </div>
+
+        <div class="campoEntrada">
+            <span class="tituloMetodo">Pago con Tarjeta</span>
+            <a href="pagoTarjeta.html" class="botonPago">
+                <i class="fa-solid fa-credit-card"></i> Pagar con Tarjeta
+            </a>
+        </div>
+
+        <div class="campoEntrada">
+            <span class="tituloMetodo">Pago Con Apple Pay</span>
+            <a href="pagoApple.html" class="botonPago applePay">
+                <i class="fa-brands fa-apple"></i> Apple Pay
+            </a>
+        </div>
+
+        <div class="campoEntrada">
+            <span class="tituloMetodo">Pago Con Google Pay</span>
+            <a href="pagoGoogle.html" class="botonPago googlePay">
+                <i class="fa-brands fa-google-pay"></i> Google Pay
+            </a>
+        </div>
+
+    </div>
+    
 </body>
 </html>
