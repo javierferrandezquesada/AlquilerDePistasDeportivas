@@ -1,0 +1,110 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;    
+    margin: 0;
+    padding: 20px;
+    background-image: url(../img/FondoPistas.jpeg);
+    background-repeat: no-repeat;
+    background-position: center;
+    box-sizing: border-box;
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+#formulario {
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+#texto {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.resumenPago {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #eee;
+}
+
+.filaResumen {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.total {
+    border-top: 1px solid #ddd;
+    margin-top: 10px;
+    padding-top: 10px;
+    font-weight: bold;
+    color: #000;
+    font-size: 1rem;
+}
+
+.tarjetaSeleccionada {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background-color: #fff;
+    border: 1px solid #dadce0;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.tarjetaSeleccionada p {
+    margin: 0;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.tarjetaSeleccionada span {
+    font-size: 0.8rem;
+    color: #70757a;
+}
+
+#botonPagar {
+    width: 100%;
+    background-color: #4e60e8; 
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#botonPagar:hover {
+    background-color: #3a49c1;
+}
+
+#enlaces {
+    margin-top: 20px;
+    text-align: center;
+}
+
+#enlaces a {
+    text-decoration: none;
+    color: #4e60e8;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+    #formulario { padding: 30px 20px; }
+}
