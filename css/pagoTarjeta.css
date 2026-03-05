@@ -1,0 +1,132 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;    
+    margin: 0;
+    padding: 20px;
+    background-image: url(../img/FondoPistas.jpeg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+#formulario {
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+#texto {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#texto h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    color: #222;
+}
+
+.campoEntrada {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #444;
+    cursor: pointer;
+}
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: white;
+}
+
+input:focus {
+    border-color: #4e60e8;
+    box-shadow: 0 0 0 3px rgba(78, 96, 232, 0.15);
+}
+
+.filaDoble {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+.filaDoble .campoEntrada {
+    flex: 1;
+    min-width: 0;
+}
+
+#botonPagar {
+    width: 100%;
+    background-color: #4e60e8; 
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#botonPagar:hover {
+    background-color: #3a49c1;
+    
+}
+
+
+
+#enlaces {
+    margin-top: 25px;
+    text-align: center;
+}
+
+#enlaces a {
+    text-decoration: none;
+    color: #4e60e8;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+#enlaces a:hover {
+    color: #333;
+}
+
+@media (max-width: 480px) {
+    #formulario {
+        padding: 30px 20px;
+    }
+
+    .filaDoble {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    #texto h2 {
+        font-size: 1.4rem;
+    }
+}
