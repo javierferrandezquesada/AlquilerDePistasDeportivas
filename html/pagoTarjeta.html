@@ -3,43 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pago Con Tarjeta</title>
+    <title>Pago con Tarjeta</title>
     <link rel="stylesheet" href="../css/pagoTarjeta.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
     <div id="formulario">
         <div id="texto">
-            <h2>Datos de la Tarjeta</h2>
+            <i class="fa-solid fa-credit-card" style="font-size: 2.5rem; color: #444; margin-bottom: 10px;"></i>
+            <h2>Pago con Tarjeta</h2>
+        </div>
+
+        <div class="resumenPago">
+            <div class="filaResumen">
+                <span>Reserva de Pista</span>
+                <span>20,00€</span>
+            </div>
+            <div class="filaResumen total">
+                <span>Total a pagar</span>
+                <span>20,00€</span>
+            </div>
         </div>
 
         <div class="campoEntrada">
             <label for="titular">Nombre del titular</label>
-            <input type="text" id="titular" name="titular" placeholder="Nombre completo" required>
+            <input type="text" id="titular" placeholder="Nombre completo" required>
         </div>
 
         <div class="campoEntrada">
             <label for="numero">Número de tarjeta</label>
-            <input type="text" id="numero" name="numero" placeholder="0000 0000 0000 0000" inputmode="numeric" maxlength="19" required>
+            <input type="text" id="numero" placeholder="0000 0000 0000 0000" inputmode="numeric" maxlength="19" required>
         </div>
 
         <div class="filaDoble">
             <div class="campoEntrada">
                 <label for="caducidad">Caducidad</label>
-                <input type="text" id="caducidad" name="caducidad" placeholder="MM/AA" maxlength="5" required>
+                <input type="text" id="caducidad" placeholder="MM/AA" maxlength="5" required>
             </div>
             <div class="campoEntrada">
                 <label for="cvv">CVC/CVV</label>
-                <input type="password" id="cvv" name="cvv" placeholder="000" maxlength="3" required>
+                <input type="password" id="cvv" placeholder="000" maxlength="3" required>
             </div>
         </div>
 
         <div id="botonDiv">
-            <button id="botonPagar" type="submit">Confirmar Pago</button>
+            <button id="botonPagar">Confirmar Pago de 20,00€</button>
         </div>
 
         <div id="enlaces">
-            <a href="metodoDePago.html"> <i class="fa-solid fa-arrow-left"></i> Volver a métodos de pago</a>
+            <a href="metodoDePago.html"><i class="fa-solid fa-arrow-left"></i> Volver atrás</a>
         </div>
     </div>
 </body>

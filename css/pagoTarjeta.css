@@ -20,28 +20,54 @@ body {
 #formulario {
     background-color: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border-radius: 20px;
     width: 100%;
     max-width: 420px;
     padding: 30px;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
 }
 
 #texto {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
-#texto h2 {
-    margin: 0;
-    font-size: 1.6rem;
-    color: #222;
+.resumenPago {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #eee;
+    width: 100%; 
+}
+
+.filaResumen {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+
+.filaResumen.total {
+    border-top: 1px solid #ddd;
+    margin-top: 10px;
+    padding-top: 10px;
+    font-weight: bold;
+    color: #000;
+    font-size: 1rem;
 }
 
 .campoEntrada {
     display: flex;
     flex-direction: column;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+    width: 100%;
 }
 
 label {
@@ -49,7 +75,6 @@ label {
     font-weight: 700;
     margin-bottom: 8px;
     color: #444;
-    cursor: pointer;
 }
 
 input {
@@ -59,8 +84,7 @@ input {
     border-radius: 10px;
     font-size: 1rem;
     outline: none;
-    transition: all 0.3s ease;
-    background-color: white;
+    transition: border-color 0.3s, box-shadow 0.3s;
 }
 
 input:focus {
@@ -76,7 +100,7 @@ input:focus {
 
 .filaDoble .campoEntrada {
     flex: 1;
-    min-width: 0;
+    min-width: 0; 
 }
 
 #botonPagar {
@@ -94,10 +118,7 @@ input:focus {
 
 #botonPagar:hover {
     background-color: #3a49c1;
-    
 }
-
-
 
 #enlaces {
     margin-top: 25px;
@@ -109,24 +130,14 @@ input:focus {
     color: #4e60e8;
     font-size: 0.85rem;
     font-weight: 600;
-    transition: color 0.3s;
-}
-
-#enlaces a:hover {
-    color: #333;
 }
 
 @media (max-width: 480px) {
     #formulario {
-        padding: 30px 20px;
+        padding: 20px;
     }
-
     .filaDoble {
         flex-direction: column;
         gap: 0;
-    }
-
-    #texto h2 {
-        font-size: 1.4rem;
     }
 }
