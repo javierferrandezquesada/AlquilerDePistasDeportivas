@@ -30,7 +30,7 @@ body {
     margin-bottom: 20px;
 }
 
-.resumenPago {
+#resumenPago {
     background-color: #f8f9fa;
     padding: 15px;
     border-radius: 12px;
@@ -38,7 +38,7 @@ body {
     border: 1px solid #eee;
 }
 
-.filaResumen {
+#resumenPago div {
     display: flex;
     justify-content: space-between;
     margin-bottom: 5px;
@@ -46,16 +46,17 @@ body {
     font-size: 0.9rem;
 }
 
-.total {
+#resumenPago #total {
     border-top: 1px solid #ddd;
     margin-top: 10px;
     padding-top: 10px;
     font-weight: bold;
     color: #000;
     font-size: 1rem;
+    margin-bottom: 0; 
 }
 
-.tarjetaSeleccionada {
+#tarjetaSeleccionada {
     display: flex;
     align-items: center;
     gap: 15px;
@@ -66,13 +67,13 @@ body {
     margin-bottom: 25px;
 }
 
-.tarjetaSeleccionada p {
+#tarjetaSeleccionada p {
     margin: 0;
     font-weight: bold;
     font-size: 0.9rem;
 }
 
-.tarjetaSeleccionada span {
+#tarjetaSeleccionada span {
     font-size: 0.8rem;
     color: #70757a;
 }

@@ -1,0 +1,129 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;    
+    margin: 0;
+    padding: 20px;
+    background-image: url(../img/FondoPistas.jpeg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+#formulario {
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+}
+
+#texto {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#texto h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    color: #222;
+}
+
+#resumenPago {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #eee;
+}
+
+#resumenPago div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+#resumenPago #total {
+    border-top: 1px solid #ddd;
+    margin-top: 10px;
+    padding-top: 10px;
+    font-weight: bold;
+    color: #000;
+    font-size: 1rem;
+    margin-bottom: 0; 
+}
+
+.campoEntrada {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+    width: 100%;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: #4e60e8;
+}
+
+#botonPagar {
+    width: 100%;
+    background-color: #4e60e8; 
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+    
+}
+
+#botonPagar:hover {
+    background-color: #3a49c1;
+}
+
+#enlaces {
+    margin-top: 25px;
+    text-align: center;
+}
+
+#enlaces a {
+    text-decoration: none;
+    color: #4e60e8;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    #formulario { padding: 30px 20px; }
+}
