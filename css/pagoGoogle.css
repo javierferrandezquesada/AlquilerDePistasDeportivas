@@ -1,3 +1,7 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     display: flex;
     justify-content: center;
@@ -8,7 +12,6 @@ body {
     background-image: url(../img/FondoPistas.jpeg);
     background-repeat: no-repeat;
     background-position: center;
-    box-sizing: border-box;
     background-size: cover;
     background-attachment: fixed;
     font-family: system-ui, -apple-system, sans-serif;
