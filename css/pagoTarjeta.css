@@ -1,143 +1,124 @@
-* {
-    box-sizing: border-box;
-}
-
 body {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;    
+    min-height: 94vh;    
     margin: 0;
     padding: 20px;
-    background-image: url(../img/FondoPistas.jpeg);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(../img/FondoPistas.jpeg);
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
     background-attachment: fixed;
     font-family: system-ui, -apple-system, sans-serif;
+    color: white;
 }
 
 #formulario {
-    background-color: rgba(255, 255, 255, 0.88);
+    background-color: rgba(25, 25, 25, 0.95);
     backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     border-radius: 20px;
     width: 100%;
     max-width: 420px;
     padding: 30px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
     flex-direction: column;
+    box-sizing: border-box; 
 }
 
-#texto {
-    text-align: center;
-    margin-bottom: 25px;
+#formulario * { 
+    box-sizing: border-box; 
+} 
+
+#texto { 
+    text-align: center; 
+    margin-bottom: 25px; 
 }
+
+#texto h2 { 
+    color: white; 
+    margin: 10px 0; 
+}
+
+#texto i { 
+    color: white !important; 
+    font-size: 2rem; 
+}
+
 
 .resumenPago {
-    background-color: #f8f9fa;
+    background-color: rgba(255, 255, 255, 0.05);
     padding: 15px;
     border-radius: 12px;
     margin-bottom: 20px;
-    border: 1px solid #eee;
-    width: 100%; 
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .resumenPago div {
     display: flex;
     justify-content: space-between;
     margin-bottom: 5px;
-    color: #666;
-    font-size: 0.9rem;
+    color: #bbb;
 }
 
-
 .resumenPago .total {
-    border-top: 1px solid #ddd;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
     margin-top: 10px;
     padding-top: 10px;
     font-weight: bold;
-    color: #000;
-    font-size: 1rem;
-    margin-bottom: 0;
+    color: white;
 }
 
-.campoEntrada {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 18px;
-    width: 100%;
-}
+.campoEntrada { 
+    display: flex; 
+    flex-direction: column; 
+    margin-bottom: 18px; 
+    width: 100%; }
 
-label {
-    font-size: 0.85rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-    color: #444;
+label { 
+    font-size: 0.85rem; 
+    font-weight: 700; 
+    margin-bottom: 8px; 
+    color: #ccc; 
 }
 
 input {
     width: 100%;
     padding: 12px 15px;
-    border: 1px solid #ccc;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 10px;
-    font-size: 1rem;
+    color: white;
     outline: none;
-    transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-input:focus {
-    border-color: #4e60e8;
-    box-shadow: 0 0 0 3px rgba(78, 96, 232, 0.15);
-}
 
-.filaDoble {
-    display: flex;
-    gap: 15px;
-    width: 100%;
-}
-
-.filaDoble .campoEntrada {
-    flex: 1;
-    min-width: 0; 
+.filaDoble { 
+    display: 
+    flex; gap: 15px; 
+    width: 100%; 
 }
 
 #botonPagar {
-    width: 100%;
-    background-color: #4e60e8; 
+    background-color: #4e60e8;
     color: white;
-    font-size: 1rem;
-    font-weight: 600;
-    padding: 14px;
     border: none;
-    border-radius: 10px;
+    border-radius: 8px;
+    padding: 15px;
     cursor: pointer;
+    font-weight: bold;
+    width: 100%;
     margin-top: 10px;
 }
 
-#botonPagar:hover {
-    background-color: #3a49c1;
+#enlaces { 
+    text-align: center; 
+    margin-top: 20px; 
 }
-
-#enlaces {
-    margin-top: 25px;
-    text-align: center;
-}
-
-#enlaces a {
-    text-decoration: none;
-    color: #4e60e8;
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
-@media (max-width: 480px) {
-    #formulario {
-        padding: 20px;
-    }
-    .filaDoble {
-        flex-direction: column;
-        gap: 0;
-    }
+#enlaces a { 
+    color: #4e60e8; 
+    text-decoration: none; 
+    font-size: 0.9rem; 
 }
