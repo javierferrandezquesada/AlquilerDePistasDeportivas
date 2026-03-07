@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel Control - SportCenter</title>
+    <title>Panel Control</title>
     <link rel="stylesheet" href="../css/panelAdministrador.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
@@ -15,12 +15,12 @@
     </header>
 
     <main id="panelPrincipal">
-        <section class="seccionAdmin">
-            <h2 class="tituloSeccion">Configuración de Pistas</h2>
+        <section id="seccionPistas">
+            <h2 id="tituloPistas">Configuración de Pistas</h2>
             <div id="contenedorPistas">
                 
                 <div class="cajaPista">
-                    <div class="headerPistaTenis">Tenis</div>
+                    <div id="headerTenis">Tenis</div>
                     <div class="contenidoPista">
                         <label>Nombre:</label>
                         <input type="text" value="Pista Central">
@@ -31,7 +31,7 @@
                 </div>
 
                 <div class="cajaPista">
-                    <div class="headerPistaPadel">Pádel</div>
+                    <div id="headerPadel">Pádel</div>
                     <div class="contenidoPista">
                         <label>Nombre:</label>
                         <input type="text" value="Pista Cristal 1">
@@ -42,7 +42,7 @@
                 </div>
 
                 <div class="cajaPista">
-                    <div class="headerPistaFutbol">Fútbol</div>
+                    <div id="headerFutbol">Fútbol</div>
                     <div class="contenidoPista">
                         <label>Nombre:</label>
                         <input type="text" value="Campo Municipal">
@@ -55,8 +55,8 @@
             </div>
         </section>
 
-        <section class="seccionAdmin">
-            <h2 class="tituloSeccion">Horarios del Club (9:00 - 21:00)</h2>
+        <section id="seccionHorarios">
+            <h2 id="tituloHorarios">Horarios del Club (9:00 - 21:00)</h2>
             <div id="tablaContenedor">
                 <table id="tablaHorarios">
                     <thead>

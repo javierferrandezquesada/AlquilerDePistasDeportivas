@@ -27,7 +27,7 @@ body {
     font-size: 0.9rem;
 }
 
-.tituloSeccion {
+#tituloPistas, #tituloHorarios {
     font-size: 1.3rem;
     margin-bottom: 20px;
     color: #888;
@@ -36,22 +36,20 @@ body {
 }
 
 #contenedorPistas {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     margin-bottom: 50px;
 }
 
 .cajaPista {
     background: #161616;
-    /* Esto hace que las 3 juntas ocupen exactamente el 100% de la tabla de abajo */
-    width: calc((100% - 40px) / 3); 
     border-radius: 12px;
     overflow: hidden;
     border: 1px solid #222;
-    box-sizing: border-box;
 }
 
-.headerPistaTenis, .headerPistaPadel, .headerPistaFutbol {
+#headerTenis, #headerPadel, #headerFutbol {
     padding: 12px;
     text-align: center;
     font-weight: bold;
@@ -59,9 +57,17 @@ body {
     text-transform: uppercase;
 }
 
-.headerPistaTenis { background-color: #d35400; }
-.headerPistaPadel { background-color: #27ae60; }
-.headerPistaFutbol { background-color: #2980b9; }
+#headerTenis { 
+    background-color: #d35400; 
+}
+
+#headerPadel { 
+    background-color: #27ae60; 
+}
+
+#headerFutbol { 
+    background-color: #2980b9; 
+}
 
 .contenidoPista {
     padding: 20px;
@@ -95,7 +101,6 @@ input {
     border-radius: 6px;
     cursor: pointer;
     font-weight: bold;
-    transition: 0.3s;
 }
 
 .botonActualizar:hover {
@@ -162,12 +167,8 @@ input {
     color: white;
 }
 
-/* Responsivo para que no se rompa en móvil */
-@media (max-width: 800px) {
+@media (max-width: 900px) {
     #contenedorPistas {
-        flex-direction: column;
-    }
-    .cajaPista {
-        width: 100%;
+        grid-template-columns: 1fr;
     }
 }
