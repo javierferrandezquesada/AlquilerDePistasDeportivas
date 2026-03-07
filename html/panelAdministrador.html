@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Control - SportCenter</title>
+    <link rel="stylesheet" href="../css/panelAdministrador.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header id="cabeceraAdmin">
+        <h1>Panel de Administración</h1>
+        <a href="index.html" id="enlaceVolver">Volver a Inicio</a>
+    </header>
+
+    <main id="panelPrincipal">
+        <section class="seccionAdmin">
+            <h2 class="tituloSeccion">Configuración de Pistas</h2>
+            <div id="contenedorPistas">
+                
+                <div class="cajaPista">
+                    <div class="headerPistaTenis">Tenis</div>
+                    <div class="contenidoPista">
+                        <label>Nombre:</label>
+                        <input type="text" value="Pista Central">
+                        <label>Precio (€/h):</label>
+                        <input type="number" value="15">
+                        <button class="botonActualizar">Guardar Cambios</button>
+                    </div>
+                </div>
+
+                <div class="cajaPista">
+                    <div class="headerPistaPadel">Pádel</div>
+                    <div class="contenidoPista">
+                        <label>Nombre:</label>
+                        <input type="text" value="Pista Cristal 1">
+                        <label>Precio (€/h):</label>
+                        <input type="number" value="20">
+                        <button class="botonActualizar">Guardar Cambios</button>
+                    </div>
+                </div>
+
+                <div class="cajaPista">
+                    <div class="headerPistaFutbol">Fútbol</div>
+                    <div class="contenidoPista">
+                        <label>Nombre:</label>
+                        <input type="text" value="Campo Municipal">
+                        <label>Precio (€/h):</label>
+                        <input type="number" value="45">
+                        <button class="botonActualizar">Guardar Cambios</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="seccionAdmin">
+            <h2 class="tituloSeccion">Horarios del Club (9:00 - 21:00)</h2>
+            <div id="tablaContenedor">
+                <table id="tablaHorarios">
+                    <thead>
+                        <tr>
+                            <th>Franja Horaria</th>
+                            <th>Estado Actual</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mañanas (09:00 - 15:00)</td>
+                            <td><span class="tagVerde">Abierto</span></td>
+                            <td><button class="botonTabla">Modificar</button></td>
+                        </tr>
+                        <tr>
+                            <td>Tardes (15:00 - 21:00)</td>
+                            <td><span class="tagVerde">Abierto</span></td>
+                            <td><button class="botonTabla">Modificar</button></td>
+                        </tr>
+                        <tr>
+                            <td>Noches (22:00 - 00:00)</td>
+                            <td><span class="tagRojo">Cerrado</span></td>
+                            <td><button class="botonTabla">Modificar</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
