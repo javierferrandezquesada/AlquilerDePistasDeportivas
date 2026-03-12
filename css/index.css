@@ -113,6 +113,10 @@ header{
     padding-left: 15px;
 }
 
+#enlacePadel{
+    text-decoration: none;
+}
+
 
 #segundaParte{
     display: flex;
