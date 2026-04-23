@@ -1,33 +1,26 @@
-body{
+body {
     display: flex;
-    
-    min-height: 100vh;    
+    min-height: 100vh;
     margin: 0;
-    
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
     background-attachment: fixed;
     box-sizing: border-box;
     flex-direction: column;
-    
     background-color: #0d0d0d;
-
 }
 
-header{
+header {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: nowrap;
     box-sizing: border-box;
     position: fixed;
-
-     
     color: white;
     gap: 60px;
     padding: 20px;
-
     background-color: #1C1C1C;
     min-height: 60px;
     height: auto;
@@ -35,8 +28,6 @@ header{
     z-index: 1000;
     font-weight: bold;
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    
-    
 }
 
 #iconoMenu {
@@ -50,39 +41,17 @@ header{
     align-items: center;
 }
 
-@media (max-width: 1200px) {
-    #navegacion {
-        display: none;
-    }
-
-    #iconoMenu {
-        display: block;
-        fill: white;
-    }
-
-    header {
-        display: flex;
-        justify-content: space-between;
-        padding: 10px 70px;
-        gap: 0;
-    }
-}
-
-
-#logo{
+#logo {
     width: 100px;
     height: 100px;
     border-radius: 20px;
 }
 
-
-
-.enlace{
+.enlace {
     text-decoration: none;
     color: white;
     display: inline-block;
     transition: 0.3s;
-
 }
 
 .enlace:hover {
@@ -90,74 +59,70 @@ header{
     transform: scale(1.2);
 }
 
-
 #seccionInfo {
-    margin-top: 120px;
+    margin-top: 140px;
     width: 100%;
     display: flex;
     justify-content: center;
-    background-color: rgb(40, 38, 38);
+    background-color: #0d0d0d;
+    padding-bottom: 60px;
 }
 
 #contenedorPrincipal {
     display: flex;
-    flex-wrap: wrap;
-    width: 100%;
-    max-width: 1550px;
-    min-height: auto;
+    flex-direction: column;
+    width: 90%;
+    max-width: 1100px;
+    background-color: #1a1a1a;
+    border-radius: 20px;
     overflow: hidden;
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    padding-bottom: 30px;
-    padding-top: 30px;
+    padding: 40px;
+    box-sizing: border-box;
+    margin-top: 50px;
 }
 
-
 h2 {
-    flex: 0 0 100%; 
     color: #d4fc79; 
-    margin: 40px 0; 
+    margin-bottom: 40px; 
     font-size: 2.2rem;
     text-align: center; 
     letter-spacing: 2px;
-    max-height: 20px;
 }
 
+#wrapperResponsivo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+}
 
 #contenedorIcono {
-    flex: 1 1 400px; 
+    flex: 1 1 300px; 
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 #contenedorIcono i {
-    width: 250px;
-    height: 250px;
-    
+    width: clamp(150px, 30vw, 250px);
+    height: clamp(150px, 30vw, 250px);
     display: flex;
     justify-content: center;
     align-items: center;
-    
     border-radius: 50%;
-    
     color: #d4fc79;
-    font-size: 8rem;
-    
+    font-size: clamp(4rem, 10vw, 8rem);
     border: 3px solid #d4fc79;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    
-    
 }
-
 
 #contenedorDatos {
     flex: 1 1 400px; 
-    padding: 20px 50px;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    box-sizing: border-box;
 }
-
 
 .datosUsuario {
     margin-bottom: 20px;
@@ -180,39 +145,26 @@ h2 {
     color: #fff;
     font-size: 1.1rem;
     border-radius: 4px;
+    word-wrap: break-word;
 }
 
-@media (max-width: 950px) {
-    #contenedorPrincipal {
-        flex-direction: column; 
-        align-items: center;
-    }
-
-    #contenedorIcono, #contenedorDatos {
-        flex: 1 1 auto;
-        width: 100%;
-        padding: 20px;
-    }
-
-    #contenedorIcono i {
-        width: 150px;
-        height: 150px;
-        font-size: 5rem;
-    }
-
-    #contenedorDatos {
-        padding: 20px 30px;
-    }
-
-    h2 {
-        font-size: 1.6rem;
-        margin: 20px 0;
-    }
+#botonEditarPerfil {
+    background-color: #d4fc79;
+    color: #0d0d0d;
+    border: none;
+    padding: 15px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+    width: 100%;
 }
 
-
-
-
+#botonEditarPerfil:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
 
 #pieDePagina {
     background-color: #1C1C1C; 
@@ -222,24 +174,13 @@ h2 {
     margin-top: auto; 
 }
 
-#footerDivPrincipal{
+#footerDivPrincipal {
     display: flex;
     justify-content: space-around;
     flex-wrap: wrap;
     gap: 40px;
     max-width: 1200px;
     margin: 0 auto;
-}
-
-#footer-logo-img {
-    width: 80px;
-    border-radius: 10px;
-    margin-bottom: 10px;
-}
-
-#finalFooter p {
-    font-size: 0.9rem;
-    color: #bbb;
 }
 
 .columnasFooter h3 {
@@ -265,12 +206,10 @@ h2 {
     transition: 0.3s;
 }
 
-
 .columnasFooter ul li a:hover {
     color: white;
     padding-left: 5px;
 }
-
 
 #lineaDivisoria {
     border: 0;
@@ -282,4 +221,34 @@ h2 {
     text-align: center;
     font-size: 0.8rem;
     color: #777;
+}
+
+@media (max-width: 1200px) {
+    #navegacion {
+        display: none;
+    }
+
+    #iconoMenu {
+        display: block;
+        fill: white;
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 70px;
+        gap: 0;
+    }
+}
+
+@media (max-width: 950px) {
+    #wrapperResponsivo {
+        flex-direction: column; 
+        align-items: center;
+    }
+
+    #contenedorIcono, #contenedorDatos {
+        flex: 1 1 auto;
+        width: 100%;
+    }
 }
