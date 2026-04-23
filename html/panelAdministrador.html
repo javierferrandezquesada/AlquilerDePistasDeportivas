@@ -14,7 +14,7 @@
         <a href="index.html" id="enlaceVolver">Volver a Inicio</a>
     </header>
 
-    <main id="panelPrincipal">
+    <section id="panelPrincipal">
         <section id="seccionPistas">
             <h2 id="tituloPistas">Configuración de Pistas</h2>
             <div id="contenedorPistas">
@@ -22,6 +22,11 @@
                 <div class="cajaPista">
                     <div id="headerTenis">Tenis</div>
                     <div class="contenidoPista">
+                        <label>Seleccionar Pista:</label>
+                        <select class="selectPista">
+                            <option>Pista Central</option>
+                            <option>Pista 2</option>
+                        </select>
                         <label>Nombre:</label>
                         <input type="text" value="Pista Central">
                         <label>Precio (€/h):</label>
@@ -33,6 +38,11 @@
                 <div class="cajaPista">
                     <div id="headerPadel">Pádel</div>
                     <div class="contenidoPista">
+                        <label>Seleccionar Pista:</label>
+                        <select class="selectPista">
+                            <option>Pista Cristal 1</option>
+                            <option>Pista 2</option>
+                        </select>
                         <label>Nombre:</label>
                         <input type="text" value="Pista Cristal 1">
                         <label>Precio (€/h):</label>
@@ -44,6 +54,10 @@
                 <div class="cajaPista">
                     <div id="headerFutbol">Fútbol</div>
                     <div class="contenidoPista">
+                        <label>Seleccionar Pista:</label>
+                        <select class="selectPista">
+                            <option>Campo Municipal</option>
+                        </select>
                         <label>Nombre:</label>
                         <input type="text" value="Campo Municipal">
                         <label>Precio (€/h):</label>
@@ -86,7 +100,39 @@
                 </table>
             </div>
         </section>
-    </main>
+
+        <section id="seccionCreacion">
+            
+            <div class="cajaPista cajaCrear">
+                <div id="headerNuevo">Nueva Pista</div>
+                <div class="contenidoPista">
+                    <label>Deporte:</label>
+                    <select class="selectPista">
+                        <option>Tenis</option>
+                        <option>Pádel</option>
+                        <option>Fútbol</option>
+                    </select>
+                    <label>Nombre de la pista:</label>
+                    <input type="text" placeholder="Ej: Pista 3">
+                    <label>Precio (€/h):</label>
+                    <input type="number" placeholder="20">
+                    <button id="botonCrearPista" class="botonActualizar">Crear Pista</button>
+                </div>
+            </div>
+
+            <div class="cajaPista cajaCrear">
+                <div id="headerDeporteNuevo">Nuevo Deporte</div>
+                <div class="contenidoPista">
+                    <label>Nombre del Deporte:</label>
+                    <input type="text" placeholder="Ej: Baloncesto">
+                    <label>Color de Referencia:</label>
+                    <input id="selectorColor" type="color" value="#4e60e8">
+                    <button id="botonAñadirDeporte" class="botonActualizar">Añadir Deporte</button>
+                </div>
+            </div>
+
+        </section>
+    </section>
 
 </body>
 </html>
