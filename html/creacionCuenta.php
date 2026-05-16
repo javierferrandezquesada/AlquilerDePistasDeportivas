@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../css/creacionCuenta.css">
 </head>
 <body>
-    <form action="index.html" id="formulario">
+    <form action="registrarUsuario.php" method="post" id="formulario">
 
         <div id="texto">
             <h2>Creación De Cuenta</h2>
