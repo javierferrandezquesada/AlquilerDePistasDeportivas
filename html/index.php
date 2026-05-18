@@ -1,3 +1,36 @@
+<?php
+include 'conexion.php';
+
+$usuario_logeado = isset($_POST["Usuario"]) ? $_POST["Usuario"] : null;
+$password_input = isset($_POST["Contraseña"]) ? $_POST["Contraseña"] : null;
+
+$loginCorrecto = false;
+
+if ($_POST && !empty($usuario_logeado) && !empty($password_input)) {
+    try {
+        $sql = "SELECT * FROM usuarios WHERE usuario = :usuario AND password = :password";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ":usuario" => $usuario_logeado,
+            ":password" => $password_input
+        ]);
+        
+        $usuarioEncontrado = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($usuarioEncontrado) {
+            
+            $loginCorrecto = true;
+        } else {
+            echo "<script>
+                    alert('Usuario o contraseña incorrectos.');
+                    window.location.href = 'inicioSesion.html';
+                  </script>";
+        }
+    } catch(PDOException $e) {
+        echo "Error: " . $e->getMessage();
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,13 +45,23 @@
         <div id="logodiv"><img src="../img/Logo.jpg" id="logo" alt=""></div>
         <svg id="iconoMenu" fill="#000000" version="1.1" id="Layer_1" xmlns:x="&amp;ns_extend;" xmlns:i="&amp;ns_ai;" xmlns:graph="&amp;ns_graphs;" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64px" height="64px" viewBox="0 0 24 24" enable-background="new 0 0 24 24" xml:space="preserve"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <metadata> <sfw xmlns="&amp;ns_sfw;"> <slices> </slices> <slicesourcebounds width="505" height="984" bottomleftorigin="true" x="0" y="-552"> </slicesourcebounds> </sfw> </metadata> <g> <g> <g> <path d="M20,5H4C3.4,5,3,4.6,3,4s0.4-1,1-1h16c0.6,0,1,0.4,1,1S20.6,5,20,5z"></path> </g> </g> <g> <g> <path d="M20,21H4c-0.6,0-1-0.4-1-1s0.4-1,1-1h16c0.6,0,1,0.4,1,1S20.6,21,20,21z"></path> </g> </g> <g> <g> <path d="M20,13H4c-0.6,0-1-0.4-1-1s0.4-1,1-1h16c0.6,0,1,0.4,1,1S20.6,13,20,13z"></path> </g> </g> </g> </g></svg>
         <nav id="navegacion">
-            <div><a class="enlace" href="index.html">INICIO</a></div>
+            <div><a class="enlace" href="index.php">INICIO</a></div>
             <div><a class="enlace" href="reserva.html">RESERVA DE PISTAS</a></div>
             <div><a class="enlace" href="competiciones.html">COMPETICIONES</a></div>
             <div><a class="enlace" href="historialReservas.html">HISTORIAL DE RESERVAS</a></div>
             <div><a class="enlace" href="contacto.html">CONTACTO</a></div>
-            <div><a class="enlace" href="inicioSesion.html"><i class="fa-solid fa-user"></i></a></div>
+            
         </nav>
+        
+        <div class="zonaUsuario">
+            <?php
+            if ($loginCorrecto) {
+                echo "<div class='textoBienvenida'>Bienvenido, " . $usuario_logeado . "</div>";
+            } else {
+                echo "<a class='enlace' href='inicioSesion.html'><i class='fa-solid fa-user'></i></a>";          
+            }
+            ?>
+        </div>
              
 
     </header>
@@ -73,7 +116,7 @@
             <div class="columnasFooter">
                 <h3>Club</h3>
                 <ul>
-                    <li><a href="index.html">Sobre nosotros</a></li>
+                    <li><a href="index.php">Sobre nosotros</a></li>
                     <li><a href="competiciones.html">Competiciones</a></li>
                     <li><a href="contacto.html">Contacto</a></li>
                 </ul>

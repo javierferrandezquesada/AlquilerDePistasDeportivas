@@ -55,6 +55,10 @@ header{
         display: none;
     }
 
+    .zonaUsuario{
+        display: none;
+    }
+
     #iconoMenu {
         display: block;
         fill: white;
@@ -327,4 +331,15 @@ header{
     text-align: center;
     font-size: 0.8rem;
     color: #777;
+}
+
+.zona-usuario {
+    display: flex;
+    align-items: center;
+    min-width: 120px;
+}
+
+.textoBienvenida{
+
+    font-family: Consolas, "Courier New", monospace;
 }
