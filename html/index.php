@@ -1,25 +1,26 @@
 <?php
 include 'conexion.php';
 
-$usuario_logeado = isset($_POST["Usuario"]) ? $_POST["Usuario"] : null;
-$password_input = isset($_POST["Contraseña"]) ? $_POST["Contraseña"] : null;
+$usuarioLogeado = isset($_POST["Usuario"]) ? $_POST["Usuario"] : null;
+$passwordInput = isset($_POST["Contraseña"]) ? $_POST["Contraseña"] : null;
 
 $loginCorrecto = false;
+$rolUsuario = 'usuario';
 
-if ($_POST && !empty($usuario_logeado) && !empty($password_input)) {
+if ($_POST && !empty($usuarioLogeado) && !empty($passwordInput)) {
     try {
         $sql = "SELECT * FROM usuarios WHERE usuario = :usuario AND password = :password";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
-            ":usuario" => $usuario_logeado,
-            ":password" => $password_input
+            ":usuario" => $usuarioLogeado,
+            ":password" => $passwordInput
         ]);
         
         $usuarioEncontrado = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($usuarioEncontrado) {
-            
             $loginCorrecto = true;
+            $rolUsuario = $usuarioEncontrado['rol'];
         } else {
             echo "<script>
                     alert('Usuario o contraseña incorrectos.');
@@ -56,9 +57,14 @@ if ($_POST && !empty($usuario_logeado) && !empty($password_input)) {
         <div class="zonaUsuario">
             <?php
             if ($loginCorrecto) {
-                echo "<div class='textoBienvenida'>Bienvenido, " . $usuario_logeado . "</div>";
+                if ($rolUsuario === 'admin') {
+                    echo "<a class='enlace' href='panelAdministrador.php'><i class='fa-solid fa-gear'></i> Panel Admin</a>";
+                } 
+                else {
+                    echo "<a class='enlace' href='informacionDelUsuario.html'><i class='fa-solid fa-address-card'></i> Mis Datos (" . $usuarioLogeado . ")</a>";
+                }
             } else {
-                echo "<a class='enlace' href='inicioSesion.html'><i class='fa-solid fa-user'></i></a>";          
+                echo "<a class='enlace' href='inicioSesion.html'><i class='fa-solid fa-user'></i></a>";
             }
             ?>
         </div>

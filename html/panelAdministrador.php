@@ -1,3 +1,28 @@
+<?php
+include 'conexion.php';
+
+$nombreDeporte = isset($_POST["nombreDeporte"]) ? $_POST["nombreDeporte"] : null;
+$colorDeporte = isset($_POST["colorDeporte"]) ? $_POST["colorDeporte"] : null;
+
+if ($_POST && isset($_POST["botonDeporte"]) && !empty($nombreDeporte) && !empty($colorDeporte)) {
+    try {
+        $sql = "INSERT INTO deportes (nombre, color) VALUES (:nombre, :color)";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ":nombre" => $nombreDeporte,
+            ":color" => $colorDeporte
+        ]);
+
+        echo "<script>
+                alert('¡Nuevo deporte añadido con éxito!');
+                window.location.href = 'panelAdministrador.php';
+              </script>";
+    } catch(PDOException $e) {
+        echo "Error: " . $e->getMessage();
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -123,11 +148,15 @@
             <div class="cajaPista cajaCrear">
                 <div id="headerDeporteNuevo">Nuevo Deporte</div>
                 <div class="contenidoPista">
-                    <label>Nombre del Deporte:</label>
-                    <input type="text" placeholder="Ej: Baloncesto">
-                    <label>Color de Referencia:</label>
-                    <input id="selectorColor" type="color" value="#4e60e8">
-                    <button id="botonAñadirDeporte" class="botonActualizar">Añadir Deporte</button>
+                    <form action="panelAdministrador.php" method="post">
+                        <label>Nombre del Deporte:</label>
+                        <input type="text" name="nombreDeporte" placeholder="Ej: Baloncesto" required>
+                        
+                        <label>Color de Referencia:</label>
+                        <input id="selectorColor" type="color" name="colorDeporte" value="#4e60e8" required>
+                        
+                        <button type="submit" name="botonDeporte" id="botonAñadirDeporte" class="botonActualizar">Añadir Deporte</button>
+                    </form>
                 </div>
             </div>
 
