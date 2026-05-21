@@ -89,7 +89,7 @@ try {
 
     <header id="cabeceraAdmin">
         <h1>Panel de Administración</h1>
-        <a href="index.html" id="enlaceVolver">Volver a Inicio</a>
+        <a href="index.php" id="enlaceVolver">Volver a Inicio</a>
     </header>
 
     <section id="panelPrincipal">
