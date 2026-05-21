@@ -12,14 +12,67 @@ if ($_POST && isset($_POST["botonDeporte"]) && !empty($nombreDeporte) && !empty(
             ":nombre" => $nombreDeporte,
             ":color" => $colorDeporte
         ]);
-
-        echo "<script>
-                alert('¡Nuevo deporte añadido con éxito!');
-                window.location.href = 'panelAdministrador.php';
-              </script>";
+        echo "<script>alert('¡Nuevo deporte añadido con éxito!'); window.location.href = 'panelAdministrador.php';</script>";
     } catch(PDOException $e) {
         echo "Error: " . $e->getMessage();
     }
+}
+
+$idDeporte = isset($_POST["idDeporte"]) ? $_POST["idDeporte"] : null;
+$nombrePista = isset($_POST["nombrePista"]) ? $_POST["nombrePista"] : null;
+$precioHora = isset($_POST["precioHora"]) ? $_POST["precioHora"] : null;
+
+if ($_POST && isset($_POST["botonPista"]) && !empty($idDeporte) && !empty($nombrePista) && !empty($precioHora)) {
+    try {
+        $sql = "INSERT INTO pistas (id_deporte, nombre, precio_hora) VALUES (:idDeporte, :nombrePista, :precioHora)";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ":idDeporte" => $idDeporte,
+            ":nombrePista" => $nombrePista,
+            ":precioHora" => $precioHora
+        ]);
+        echo "<script>alert('¡Nueva pista creada con éxito!'); window.location.href = 'panelAdministrador.php';</script>";
+    } catch(PDOException $e) {
+        echo "Error: " . $e->getMessage();
+    }
+}
+
+$idHorario = isset($_POST["idHorario"]) ? $_POST["idHorario"] : null;
+$estadoActual = isset($_POST["estadoActual"]) ? $_POST["estadoActual"] : null;
+
+if ($_POST && isset($_POST["botonHorario"]) && !empty($idHorario)) {
+    try {
+        $nuevoEstado = ($estadoActual === 'Abierto') ? 'Cerrado' : 'Abierto';
+        $sql = "UPDATE horarios SET estado = :nuevoEstado WHERE id = :idHorario";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ":nuevoEstado" => $nuevoEstado,
+            ":idHorario" => $idHorario
+        ]);
+        echo "<script>window.location.href = 'panelAdministrador.php';</script>";
+    } catch(PDOException $e) {
+        echo "Error: " . $e->getMessage();
+    }
+}
+
+try {
+    $consultaDeportes = $pdo->query("SELECT * FROM deportes");
+    $listaDeportes = $consultaDeportes->fetchAll(PDO::FETCH_ASSOC);
+
+    $consultaHorarios = $pdo->query("SELECT * FROM horarios");
+    $listaHorarios = $consultaHorarios->fetchAll(PDO::FETCH_ASSOC);
+
+    $consultaTenis = $pdo->query("SELECT * FROM pistas WHERE id_deporte = 1");
+    $pistasTenis = $consultaTenis->fetchAll(PDO::FETCH_ASSOC);
+
+    $consultaPadel = $pdo->query("SELECT * FROM pistas WHERE id_deporte = 2");
+    $pistasPadel = $consultaPadel->fetchAll(PDO::FETCH_ASSOC);
+
+    $consultaFutbol = $pdo->query("SELECT * FROM pistas WHERE id_deporte = 3");
+    $pistasFutbol = $consultaFutbol->fetchAll(PDO::FETCH_ASSOC);
+
+} catch(PDOException $e) {
+    echo "Error al cargar datos: " . $e->getMessage();
 }
 ?>
 
@@ -43,19 +96,21 @@ if ($_POST && isset($_POST["botonDeporte"]) && !empty($nombreDeporte) && !empty(
         <section id="seccionPistas">
             <h2 id="tituloPistas">Configuración de Pistas</h2>
             <div id="contenedorPistas">
-                
                 <div class="cajaPista">
                     <div id="headerTenis">Tenis</div>
                     <div class="contenidoPista">
                         <label>Seleccionar Pista:</label>
                         <select class="selectPista">
-                            <option>Pista Central</option>
-                            <option>Pista 2</option>
+                            <?php 
+                            foreach ($pistasTenis as $pista) {
+                                echo "<option value='" . $pista['id'] . "'>" . $pista['nombre'] . " (" . $pista['precio_hora'] . "€/h)</option>";
+                            }
+                            ?>
                         </select>
                         <label>Nombre:</label>
-                        <input type="text" value="Pista Central">
+                        <input type="text" placeholder="Selecciona una pista arriba">
                         <label>Precio (€/h):</label>
-                        <input type="number" value="15">
+                        <input type="number" placeholder="0">
                         <button class="botonActualizar">Guardar Cambios</button>
                     </div>
                 </div>
@@ -65,13 +120,16 @@ if ($_POST && isset($_POST["botonDeporte"]) && !empty($nombreDeporte) && !empty(
                     <div class="contenidoPista">
                         <label>Seleccionar Pista:</label>
                         <select class="selectPista">
-                            <option>Pista Cristal 1</option>
-                            <option>Pista 2</option>
+                            <?php 
+                            foreach ($pistasPadel as $pista) {
+                                echo "<option value='" . $pista['id'] . "'>" . $pista['nombre'] . " (" . $pista['precio_hora'] . "€/h)</option>";
+                            }
+                            ?>
                         </select>
                         <label>Nombre:</label>
-                        <input type="text" value="Pista Cristal 1">
+                        <input type="text" placeholder="Selecciona una pista arriba">
                         <label>Precio (€/h):</label>
-                        <input type="number" value="20">
+                        <input type="number" placeholder="0">
                         <button class="botonActualizar">Guardar Cambios</button>
                     </div>
                 </div>
@@ -81,12 +139,16 @@ if ($_POST && isset($_POST["botonDeporte"]) && !empty($nombreDeporte) && !empty(
                     <div class="contenidoPista">
                         <label>Seleccionar Pista:</label>
                         <select class="selectPista">
-                            <option>Campo Municipal</option>
+                            <?php 
+                            foreach ($pistasFutbol as $pista) {
+                                echo "<option value='" . $pista['id'] . "'>" . $pista['nombre'] . " (" . $pista['precio_hora'] . "€/h)</option>";
+                            }
+                            ?>
                         </select>
                         <label>Nombre:</label>
-                        <input type="text" value="Campo Municipal">
+                        <input type="text" placeholder="Selecciona una pista arriba">
                         <label>Precio (€/h):</label>
-                        <input type="number" value="45">
+                        <input type="number" placeholder="0">
                         <button class="botonActualizar">Guardar Cambios</button>
                     </div>
                 </div>
@@ -101,26 +163,32 @@ if ($_POST && isset($_POST["botonDeporte"]) && !empty($nombreDeporte) && !empty(
                     <thead>
                         <tr>
                             <th>Franja Horaria</th>
-                            <th>Estado Actual</th>
+                            <th>Estado</th>
                             <th>Acción</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>Mañanas (09:00 - 15:00)</td>
-                            <td><span class="tagVerde">Abierto</span></td>
-                            <td><button class="botonTabla">Modificar</button></td>
-                        </tr>
-                        <tr>
-                            <td>Tardes (15:00 - 21:00)</td>
-                            <td><span class="tagVerde">Abierto</span></td>
-                            <td><button class="botonTabla">Modificar</button></td>
-                        </tr>
-                        <tr>
-                            <td>Noches (22:00 - 00:00)</td>
-                            <td><span class="tagRojo">Cerrado</span></td>
-                            <td><button class="botonTabla">Modificar</button></td>
-                        </tr>
+                        <?php 
+                        foreach ($listaHorarios as $horario) { 
+                        ?>
+                            <tr>
+                                <td><?php echo $horario['franja']; ?></td>
+                                <td>
+                                    <span class="<?php echo ($horario['estado'] === 'Abierto') ? 'tagVerde' : 'tagRojo'; ?>">
+                                        <?php echo $horario['estado']; ?>
+                                    </span>
+                                </td>
+                                <td>
+                                    <form action="panelAdministrador.php" method="post" class="formularioTabla">
+                                        <input type="hidden" name="idHorario" value="<?php echo $horario['id']; ?>">
+                                        <input type="hidden" name="estadoActual" value="<?php echo $horario['estado']; ?>">
+                                        <button type="submit" name="botonHorario" class="botonTabla">Modificar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <?php 
+                        } 
+                        ?>
                     </tbody>
                 </table>
             </div>
@@ -131,17 +199,24 @@ if ($_POST && isset($_POST["botonDeporte"]) && !empty($nombreDeporte) && !empty(
             <div class="cajaPista cajaCrear">
                 <div id="headerNuevo">Nueva Pista</div>
                 <div class="contenidoPista">
-                    <label>Deporte:</label>
-                    <select class="selectPista">
-                        <option>Tenis</option>
-                        <option>Pádel</option>
-                        <option>Fútbol</option>
-                    </select>
-                    <label>Nombre de la pista:</label>
-                    <input type="text" placeholder="Ej: Pista 3">
-                    <label>Precio (€/h):</label>
-                    <input type="number" placeholder="20">
-                    <button id="botonCrearPista" class="botonActualizar">Crear Pista</button>
+                    <form action="panelAdministrador.php" method="post">
+                        <label>Deporte:</label>
+                        <select class="selectPista" name="idDeporte" required>
+                            <?php
+                            foreach ($listaDeportes as $deporte) {
+                                echo "<option value='" . $deporte['id'] . "'>" . $deporte['nombre'] . "</option>";
+                            }
+                            ?>
+                        </select>
+                        
+                        <label>Nombre de la pista:</label>
+                        <input type="text" name="nombrePista" placeholder="Ej: Pista 3" required>
+                        
+                        <label>Precio (€/h):</label>
+                        <input type="number" name="precioHora" placeholder="20" required>
+                        
+                        <button type="submit" name="botonPista" id="botonCrearPista" class="botonActualizar">Crear Pista</button>
+                    </form>
                 </div>
             </div>
 

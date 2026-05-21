@@ -212,3 +212,7 @@ input, .selectPista {
         width: 100%;
     }
 }
+
+.formularioTabla {
+    display: inline;
+}
