@@ -1,4 +1,5 @@
 <?php
+session_start();
 include 'conexion.php';
 
 $usuarioLogeado = isset($_POST["Usuario"]) ? $_POST["Usuario"] : null;
@@ -13,7 +14,7 @@ if ($_POST && !empty($usuarioLogeado) && !empty($passwordInput)) {
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
             ":usuario" => $usuarioLogeado,
-            ":password" => $passwordInput
+            ":password" => $passwordInput 
         ]);
         
         $usuarioEncontrado = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -21,16 +22,23 @@ if ($_POST && !empty($usuarioLogeado) && !empty($passwordInput)) {
         if ($usuarioEncontrado) {
             $loginCorrecto = true;
             $rolUsuario = $usuarioEncontrado['rol'];
+            
+            $_SESSION['id_usuario'] = $usuarioEncontrado['id'];
+            $_SESSION['usuario'] = $usuarioEncontrado['usuario'];
+            $_SESSION['rol'] = $usuarioEncontrado['rol'];
+            
         } else {
             echo "<script>
                     alert('Usuario o contraseña incorrectos.');
-                    window.location.href = 'inicioSesion.html';
+                    window.location.href = '../html/inicioSesion.html';
                   </script>";
+            exit;
         }
     } catch(PDOException $e) {
         echo "Error: " . $e->getMessage();
     }
 }
+?>
 ?>
 <!DOCTYPE html>
 <html lang="en">
