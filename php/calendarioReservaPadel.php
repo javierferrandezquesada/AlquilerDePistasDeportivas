@@ -1,10 +1,114 @@
+<?php
+session_start();
+include 'conexion.php';
+
+if (isset($_SESSION['carrito_reserva'])) {
+    try {
+        $idReservaAEliminar = $_SESSION['carrito_reserva']['id_reserva'];
+        $sqlBorrarTmp = "DELETE FROM reservas WHERE id = :id AND pagado = 0";
+        $stmtBorrarTmp = $pdo->prepare($sqlBorrarTmp);
+        $stmtBorrarTmp->execute([':id' => $idReservaAEliminar]);
+    } catch (PDOException $e) {
+
+    }
+    unset($_SESSION['carrito_reserva']);
+}
+
+$idDeporteActual = 2; 
+try {
+    $sqlPistas = "SELECT * FROM pistas WHERE id_deporte = :idDeporte";
+    $stmtPistas = $pdo->prepare($sqlPistas);
+    $stmtPistas->execute([':idDeporte' => $idDeporteActual]);
+    $pistasDisponibles = $stmtPistas->fetchAll(PDO::FETCH_ASSOC);
+} catch(PDOException $e) {
+    echo "Error al cargar pistas: " . $e->getMessage();
+}
+
+$mesesAño = [
+    1 => "Enero", 2 => "Febrero", 3 => "Marzo", 4 => "Abril",
+    5 => "Mayo", 6 => "Junio", 7 => "Julio", 8 => "Agosto",
+    9 => "Septiembre", 10 => "Octubre", 11 => "Noviembre", 12 => "Diciembre"
+];
+
+$añoActual = (int)date('Y');
+$mesActual = (int)date('n');
+$semanaActual = (int)date('W');
+
+$mesSeleccionado = isset($_GET['mes']) ? (int)$_GET['mes'] : $mesActual;
+if ($mesSeleccionado < $mesActual) {
+    $mesSeleccionado = $mesActual;
+}
+
+$pistaSeleccionada = isset($_GET['pista']) ? (int)$_GET['pista'] : ($pistasDisponibles[0]['id'] ?? 1);
+
+$semanasDelMes = [];
+$primerDiaMes = new DateTime("$añoActual-$mesSeleccionado-01");
+$ultimoDiaMes = new DateTime("$añoActual-$mesSeleccionado-" . $primerDiaMes->format('t'));
+
+$intervaloDia = new DateInterval('P1D');
+$periodoDias = new DatePeriod($primerDiaMes, $intervaloDia, $ultimoDiaMes->modify('+1 day'));
+
+foreach ($periodoDias as $dia) {
+    $numSemana = (int)$dia->format('W');
+    if ($mesSeleccionado == $mesActual && $numSemana < $semanaActual) {
+        continue;
+    }
+    if (!isset($semanasDelMes[$numSemana])) {
+        $lunesSemana = new DateTime();
+        $lunesSemana->setISODate($añoActual, $numSemana, 1);
+        $domingoSemana = new DateTime();
+        $domingoSemana->setISODate($añoActual, $numSemana, 7);
+        
+        if ((int)$lunesSemana->format('n') == $mesSeleccionado || (int)$domingoSemana->format('n') == $mesSeleccionado) {
+            $semanasDelMes[$numSemana] = "Del " . $lunesSemana->format('d/m') . " al " . $domingoSemana->format('d/m');
+        }
+    }
+}
+
+$semanaSeleccionada = isset($_GET['semana']) ? (int)$_GET['semana'] : null;
+if (!$semanaSeleccionada && !empty($semanasDelMes)) {
+    reset($semanasDelMes);
+    $semanaSeleccionada = key($semanasDelMes);
+}
+
+$fechasSemana = [];
+for ($i = 1; $i <= 7; $i++) {
+    $d = new DateTime();
+    $d->setISODate($añoActual, $semanaSeleccionada, $i);
+    $fechasSemana[$i] = $d->format('Y-m-d');
+}
+
+$reservasOcupadas = [];
+try {
+    $sqlLimpieza = "DELETE FROM reservas WHERE pagado = 0 AND fecha_creacion < NOW() - INTERVAL 15 MINUTE";
+    $pdo->query($sqlLimpieza);
+
+    $sqlReservas = "SELECT fecha, hora_inicio FROM reservas 
+                    WHERE id_pista = :idPista 
+                    ANd fecha BETWEEN :inicio AND :fin";
+    $stmtReservas = $pdo->prepare($sqlReservas);
+    $stmtReservas->execute([
+        ':idPista' => $pistaSeleccionada,
+        ':inicio' => $fechasSemana[1],
+        ':fin' => $fechasSemana[7]
+    ]);
+    
+    while ($row = $stmtReservas->fetch(PDO::FETCH_ASSOC)) {
+        $horaCorto = date('H:i', strtotime($row['hora_inicio']));
+        $reservasOcupadas[$row['fecha']][$horaCorto] = true;
+    }
+} catch(PDOException $e) {
+    echo "Error al cargar reservas: " . $e->getMessage();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reserva</title>
-    <link rel="stylesheet" href="../css/calendarioReservaPadel.css">
+    <link rel="stylesheet" href="../css/calendarioReservaTenis.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -30,73 +134,80 @@
         <div id="divCalendario">
             <h2>RESERVA TU PISTA</h2>
             
-            <div id="filtrosCalendario">
-                <div class="selector">
-                    <label>Mes:</label>
-                    <select>
-                        <option>Febrero 2026</option>
-                        <option>Marzo 2026</option>
-                    </select>
+            <form action="calendarioReservaTenis.php" method="get">
+                <div id="selectores">
+                    
+                    <div class="cajaSelector">
+                        <label for="selectPista">Selecciona Pista:</label>
+                        <select id="selectPista" name="pista" onchange="this.form.submit()" class="customSelect">
+                            <?php 
+                            foreach ($pistasDisponibles as $pista) {
+                                $selected = ($pista['id'] == $pistaSeleccionada) ? "selected" : "";
+                                echo "<option value='" . $pista['id'] . "' $selected>" . $pista['nombre'] . " (" . $pista['precio_hora'] . "€/h)</option>";
+                            }
+                            ?>
+                        </select>
+                    </div>
+
+                    <div class="cajaSelector">
+                        <label for="selectMes">Mes:</label>
+                        <select id="selectMes" name="mes" onchange="this.form.submit()" class="customSelect">
+                            <?php 
+                            foreach ($mesesAño as $num => $nombre) {
+                                if ($num >= $mesActual) {
+                                    $selected = ($num == $mesSeleccionado) ? "selected" : "";
+                                    echo "<option value='" . $num . "' $selected>" . $nombre . "</option>";
+                                }
+                            }
+                            ?>
+                        </select>
+                    </div>
+
+                    <div class="cajaSelector">
+                        <label for="selectSemana">Semana del mes:</label>
+                        <select id="selectSemana" name="semana" onchange="this.form.submit()" class="customSelect">
+                            <?php 
+                            foreach ($semanasDelMes as $numSemana => $rangoFechas) {
+                                $selected = ($numSemana == $semanaSeleccionada) ? "selected" : "";
+                                echo "<option value='" . $numSemana . "' $selected>Semana: $rangoFechas</option>";
+                            }
+                            ?>
+                        </select>
+                    </div>
+
                 </div>
-                <div class="selector">
-                    <label>Semana:</label>
-                    <select>
-                        <option>16 Feb - 22 Feb</option>
-                        <option>23 Feb - 01 Mar</option>
-                    </select>
-                </div>
-            </div>
+            </form>
 
             <div id="calendario">
                 <div class="hora"></div>
-                <div class="dia">LUN</div>
-                <div class="dia">MAR</div>
-                <div class="dia">MIÉ</div>
-                <div class="dia">JUE</div>
-                <div class="dia">VIE</div>
-                <div class="dia">SÁB</div>
-                <div class="dia">DOM</div>
+                <div class="dia">LUN<br><small><?php echo date('d/m', strtotime($fechasSemana[1])); ?></small></div>
+                <div class="dia">MAR<br><small><?php echo date('d/m', strtotime($fechasSemana[2])); ?></small></div>
+                <div class="dia">MIÉ<br><small><?php echo date('d/m', strtotime($fechasSemana[3])); ?></small></div>
+                <div class="dia">JUE<br><small><?php echo date('d/m', strtotime($fechasSemana[4])); ?></small></div>
+                <div class="dia">VIE<br><small><?php echo date('d/m', strtotime($fechasSemana[5])); ?></small></div>
+                <div class="dia">SÁB<br><small><?php echo date('d/m', strtotime($fechasSemana[6])); ?></small></div>
+                <div class="dia">DOM<br><small><?php echo date('d/m', strtotime($fechasSemana[7])); ?></small></div>
 
-                <div class="hora">09:00</div>
-                <div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div>
+                <?php
 
-                <div class="hora">10:00</div>
-                <div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="reservado">Ocupado</div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div>
+                for ($h = 9; $h <= 21; $h++) {
+                    $horaStr = sprintf('%02d:00', $h);
+                    echo "<div class='hora'>$horaStr</div>";
 
-                <div class="hora">11:00</div>
-                <div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div>
+                    for ($d = 1; $d <= 7; $d++) {
+                        $fechaDia = $fechasSemana[$d];
 
-                <div class="hora">12:00</div>
-                <div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div>
-
-                <div class="hora">13:00</div>
-                <div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div>
-
-                <div class="hora">14:00</div>
-                <div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div>
-
-                <div class="hora">15:00</div>
-                <div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div>
-
-                <div class="hora">16:00</div>
-                <div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div>
-
-                <div class="hora">17:00</div>
-                <div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div>
-
-                <div class="hora">18:00</div>
-                <div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div>
-
-                <div class="hora">19:00</div>
-                <div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div>
-
-                <div class="hora">20:00</div>
-                <div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div>
-
-                <div class="hora">21:00</div>
-                <div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div><div class="disponible"><a href="metodoDePago.html" class="enlace-celda">Libre</a></div>
+                        if (isset($reservasOcupadas[$fechaDia][$horaStr])) {
+                            echo "<div class='reservado'>Ocupado</div>";
+                        } else {
+                            echo "<div class='disponible'>";
+                            echo "<a href='procesarSeleccion.php?pista=$pistaSeleccionada&fecha=$fechaDia&hora=$horaStr' class='enlace-celda'>Libre</a>";
+                            echo "</div>";
+                        }
+                    }
+                }
+                ?>
             </div>
-        </div>
     </section>
 
     <footer id="pieDePagina">
@@ -104,17 +215,17 @@
             <div class="columnasFooter">
                 <h3>Nuestras Pistas</h3>
                 <ul>
-                    <li><a href="calendarioReservaTenis.html">Tenis</a></li>
-                    <li><a href="calendarioReservaPadel.html">Pádel</a></li>
-                    <li><a href="calendarioReservaFutbol.html">Fútbol</a></li>
+                    <li><a href="calendarioReservaTenis.php">Tenis</a></li>
+                    <li><a href="calendarioReservaPadel.php">Pádel</a></li>
+                    <li><a href="calendarioReservaFutbol.php">Fútbol</a></li>
                 </ul>
             </div>
             <div class="columnasFooter">
                 <h3>Club</h3>
                 <ul>
-                    <li><a href="../php/index.php">Sobre nosotros</a></li>
-                    <li><a href="competiciones.html">Competiciones</a></li>
-                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="index.php">Sobre nosotros</a></li>
+                    <li><a href="../html/competiciones.html">Competiciones</a></li>
+                    <li><a href="../html/contacto.html">Contacto</a></li>
                 </ul>
             </div>
             <div class="columnasFooter">
