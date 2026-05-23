@@ -2,6 +2,16 @@
 session_start();
 include 'conexion.php';
 
+$loginCorrecto = false;
+$rolUsuario = 'usuario';
+$usuarioLogeado = null;
+
+if (isset($_SESSION['usuario'])) {
+    $loginCorrecto = true;
+    $usuarioLogeado = $_SESSION['usuario'];
+    $rolUsuario = $_SESSION['rol'];
+}
+
 if (isset($_SESSION['carrito_reserva'])) {
     try {
         $idReservaAEliminar = $_SESSION['carrito_reserva']['id_reserva'];
@@ -116,16 +126,30 @@ try {
         <div id="logodiv"><img src="../img/Logo.jpg" id="logo" alt=""></div>
         <svg id="iconoMenu" fill="#000000" version="1.1" id="Layer_1" xmlns:x="&amp;ns_extend;" xmlns:i="&amp;ns_ai;" xmlns:graph="&amp;ns_graphs;" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64px" height="64px" viewBox="0 0 24 24" enable-background="new 0 0 24 24" xml:space="preserve"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <metadata> <sfw xmlns=\"&amp;ns_sfw;\"> <slices> </slices> <slicesourcebounds width=\"505\" height=\"984\" bottomleftorigin=\"true\" x=\"0\" y=\"-552\"> </slicesourcebounds> </sfw> </metadata> <g> <g> <g> <path d="M20,5H4C3.4,5,3,4.6,3,4s0.4-1,1-1h16c0.6,0,1,0.4,1,1S20.6,5,20,5z"></path> </g> </g> <g> <g> <path d="M20,21H4c-0.6,0-1-0.4-1-1s0.4-1,1-1h16c0.6,0,1,0.4,1,1S20.6,21,20,21z"></path> </g> </g> <g> <g> <path d="M20,13H4c-0.6,0-1-0.4-1-1s0.4-1,1-1h16c0.6,0,1,0.4,1,1S20.6,13,20,13z"></path> </g> </g> </g> </g></svg>
         <nav id="navegacion">
-            <div><a class="enlace" href="../php/index.php">INICIO</a></div>
-            <div><a class="enlace" href="../html/reserva.html">RESERVA DE PISTAS</a></div>
-            <div><a class="enlace" href="../html/competiciones.html">COMPETICIONES</a></div>
-            <div><a class="enlace" href="../html/historialReservas.html">HISTORIAL DE RESERVAS</a></div>
-            <div><a class="enlace" href="../html/contacto.html">CONTACTO</a></div>
-            <div><a class="enlace" href="../html/inicioSesion.html"><i class="fa-solid fa-user"></i></a></div>
+            <div><a class="enlace" href="index.php">INICIO</a></div>
+            <div><a class="enlace" href="reserva.php">RESERVA DE PISTAS</a></div>
+            <div><a class="enlace" href="competiciones.php">COMPETICIONES</a></div>
+            <div><a class="enlace" href="historialReservas.php">HISTORIAL DE RESERVAS</a></div>
+            <div><a class="enlace" href="contacto.php">CONTACTO</a></div>
         </nav>
+
+        <div class="zonaUsuario">
+            <?php
+            if ($loginCorrecto) {
+                if ($rolUsuario === 'admin') {
+                    echo "<a class='enlace' href='panelAdministrador.php'><i class='fa-solid fa-gear'></i> Panel Admin</a>";
+                } 
+                else {
+                    echo "<a class='enlace' href='informacionDelUsuario.php'><i class='fa-solid fa-address-card'></i> Mis Datos (" . $usuarioLogeado . ")</a>";
+                }
+            } else {
+                echo "<a class='enlace' href='../html/inicioSesion.html'><i class='fa-solid fa-user'></i></a>";
+            }
+            ?>
+        </div>
     </header>
 
-    <section id="futbol">
+    <section id="tenis">
         <div><h1>TENIS</h1></div>
         <div><p>El tenis es elegancia y precisión en cada movimiento. Aquí celebramos la disciplina, el esfuerzo y la magia de cada golpe sobre la pista.</p></div>
     </section>

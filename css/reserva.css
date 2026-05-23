@@ -48,8 +48,12 @@ header{
     align-items: center;
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 1200px) {
     #navegacion {
+        display: none;
+    }
+
+    .zonaUsuario{
         display: none;
     }
 
@@ -65,7 +69,6 @@ header{
         gap: 0;
     }
 }
-
 
 #logo{
     width: 100px;

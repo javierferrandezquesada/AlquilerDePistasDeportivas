@@ -77,3 +77,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <a href="metodoDePago.php"><i class="fa-solid fa-arrow-left"></i> Volver atrás</a>
         </div>
     </form>
+</body>
+</html>

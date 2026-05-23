@@ -1,3 +1,35 @@
+<?php
+session_start();
+include 'conexion.php';
+
+if (!isset($_SESSION['carrito_reserva'])) {
+    header("Location: calendarioReservaTenis.php");
+    exit;
+}
+
+$reserva = $_SESSION['carrito_reserva'];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    try {
+        $idReserva = $reserva['id_reserva'];
+        $sqlConfirmar = "UPDATE reservas SET pagado = 1, metodo_pago = 'tarjeta' WHERE id = :id_reserva";
+        $stmt = $pdo->prepare($sqlConfirmar);
+        $stmt->execute([':id_reserva' => $idReserva]);
+
+        unset($_SESSION['carrito_reserva']);
+
+        echo "<script>
+                alert('¡Pago procesado con éxito con Tarjeta!');
+                window.location.href = 'calendarioReservaTenis.php';
+              </script>";
+        exit;
+        
+    } catch (PDOException $e) {
+        echo "Error crítico al confirmar el pago: " . $e->getMessage();
+        exit;
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,7 +40,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
-    <div id="formulario">
+    <form method="POST" action="pagoTarjeta.php" id="formulario">
         <div id="texto">
             <i class="fa-solid fa-credit-card" style="font-size: 2.5rem; color: #444; margin-bottom: 10px;"></i>
             <h2>Pago con Tarjeta</h2>
@@ -16,12 +48,18 @@
 
         <div class="resumenPago">
             <div>
-                <span>Reserva de Pista</span>
-                <span>20,00€</span>
+                <span>Reserva de pista (<?php echo htmlspecialchars($reserva['nombre_pista']); ?>)</span>
+                <span><?php echo number_format($reserva['total'], 2, ',', '.'); ?>€</span>
             </div>
+
+            <div style="margin: 5px 0; color: #666; font-size: 0.9rem;">
+                <span>Fecha: <?php echo date('d/m/Y', strtotime($reserva['fecha'])); ?></span><br>
+                <span>Hora: <?php echo htmlspecialchars($reserva['hora']); ?>hs</span>
+            </div>
+
             <div class="total">
                 <span>Total a pagar</span>
-                <span>20,00€</span>
+                <span><?php echo number_format($reserva['total'], 2, ',', '.'); ?>€</span>
             </div>
         </div>
 
@@ -47,12 +85,14 @@
         </div>
 
         <div id="botonDiv">
-            <button id="botonPagar">Pagar 20,00€ ahora</button>
+            <button id="botonPagar" type="submit">
+                Pagar <?php echo number_format($reserva['total'], 2, ',', '.'); ?>€ ahora
+            </button>
         </div>
 
         <div id="enlaces">
-            <a href="metodoDePago.html"><i class="fa-solid fa-arrow-left"></i> Volver atrás</a>
+            <a href="metodoDePago.php"><i class="fa-solid fa-arrow-left"></i> Volver atrás</a>
         </div>
-    </div>
+    </form>
 </body>
 </html>

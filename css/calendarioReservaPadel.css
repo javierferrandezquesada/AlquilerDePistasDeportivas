@@ -54,6 +54,10 @@ header{
         display: none;
     }
 
+    .zonaUsuario{
+        display: none;
+    }
+
     #iconoMenu {
         display: block;
         fill: white;
