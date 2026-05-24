@@ -5,11 +5,31 @@ include 'conexion.php';
 $loginCorrecto = false;
 $rolUsuario = 'usuario';
 $usuarioLogeado = null;
+$reservas = []; 
 
 if (isset($_SESSION['usuario'])) {
     $loginCorrecto = true;
     $usuarioLogeado = $_SESSION['usuario'];
     $rolUsuario = $_SESSION['rol'];
+    $idUsuario = $_SESSION['id_usuario']; 
+
+    try {
+        $sql = "SELECT r.*, d.nombre AS nombre_deporte 
+                FROM reservas r
+                LEFT JOIN pistas p ON r.id_pista = p.id
+                LEFT JOIN deportes d ON p.id_deporte = d.id
+                WHERE r.id_usuario = :id_usuario 
+                ORDER BY r.fecha DESC, r.hora_inicio DESC";
+                
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([':id_usuario' => $idUsuario]);
+        $reservas = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        $reservas = [];
+    }
+} else {
+    header("Location: ../html/inicioSesion.html");
+    exit;
 }
 ?>
 
@@ -18,10 +38,9 @@ if (isset($_SESSION['usuario'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Competiciones</title>
+    <title>Historial de Reservas</title>
     <link rel="stylesheet" href="../css/historialReservas.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
 </head>
 <body>
     <header>
@@ -42,14 +61,13 @@ if (isset($_SESSION['usuario'])) {
                     echo "<a class='enlace' href='panelAdministrador.php'><i class='fa-solid fa-gear'></i> Panel Admin</a>";
                 } 
                 else {
-                    echo "<a class='enlace' href='informacionDelUsuario.php'><i class='fa-solid fa-address-card'></i> Mis Datos (" . $usuarioLogeado . ")</a>";
+                    echo "<a class='enlace' href='informacionDelUsuario.php'><i class='fa-solid fa-address-card'></i> Mis Datos (" . htmlspecialchars($usuarioLogeado) . ")</a>";
                 }
             } else {
                 echo "<a class='enlace' href='../html/inicioSesion.html'><i class='fa-solid fa-user'></i></a>";
             }
             ?>
         </div>
-
     </header>
 
     <section id="seccionHistorial">
@@ -65,43 +83,23 @@ if (isset($_SESSION['usuario'])) {
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>001</td>
-                    <td>24/02/2026</td>
-                    <td>10:00 - 11:00</td>
-                    <td>Tenis</td>
-                    <td>Completada</td>
-                </tr>
-                <tr>
-                    <td>002</td>
-                    <td>25/02/2026</td>
-                    <td>15:00 - 16:00</td>
-                    <td>Pádel</td>
-                    <td>Completada</td>
-                </tr>
-                <tr>
-                    <td>003</td>
-                    <td>26/02/2026</td>
-                    <td>18:00 - 19:00</td>
-                    <td>Fútbol</td>
-                    <td>Cancelada</td>
-                </tr>
-                <tr>
-                    <td>004</td>
-                    <td>26/02/2026</td>
-                    <td>20:00 - 21:00</td>
-                    <td>Tenis</td>
-                    <td>Confirmada</td>
-                </tr>
+                <?php if (!empty($reservas)): ?>
+                    <?php foreach ($reservas as $reserva): ?>
+                       <tr>
+                            <td><?php echo htmlspecialchars($reserva['id']); ?></td>
+                            <td><?php echo htmlspecialchars($reserva['fecha']); ?></td>
+                            <td><?php echo htmlspecialchars($reserva['hora_inicio'] . " - " . $reserva['hora_fin']); ?></td>
+                            <td><?php echo htmlspecialchars($reserva['nombre_deporte']); ?></td>
+                            <td><?php echo htmlspecialchars($reserva['estado']); ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php endif; ?>
             </tbody>
         </table>
     </section>
 
-
-
     <footer id="pieDePagina">
         <div id="footerDivPrincipal">
-
             <div class="columnasFooter">
                 <h3>Nuestras Pistas</h3>
                 <ul>
