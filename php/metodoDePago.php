@@ -3,7 +3,7 @@ session_start();
 include 'conexion.php';
 
 if (!isset($_SESSION['carrito_reserva'])) {
-    header("Location: calendarioReservaTenis.php");
+    header("Location: reserva.php");
     exit;
 }
 
@@ -56,7 +56,7 @@ $reserva = $_SESSION['carrito_reserva'];
         </div>
 
         <div style="margin-top: 15px; text-align: center; width: 100%;">
-            <a href="calendarioReservaTenis.php" style="color: #ff4d4d; text-decoration: none; font-size: 0.9rem; font-weight: 500;">
+            <a href="reserva.php" style="color: #ff4d4d; text-decoration: none; font-size: 0.9rem; font-weight: 500;">
                 <i class="fa-solid fa-xmark"></i> Cancelar y volver
             </a>
         </div>

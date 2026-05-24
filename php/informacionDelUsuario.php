@@ -5,21 +5,50 @@ include 'conexion.php';
 $loginCorrecto = false;
 $rolUsuario = 'usuario';
 $usuarioLogeado = null;
+$datos = []; 
 
 if (isset($_SESSION['usuario'])) {
     $loginCorrecto = true;
     $usuarioLogeado = $_SESSION['usuario'];
     $rolUsuario = $_SESSION['rol'];
+    $idUsuario = $_SESSION['id_usuario'];
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['guardar_datos'])) {
+        $nuevoUser = $_POST['usuario_input'];
+        $nuevoNom = $_POST['nombre_input'];
+        $nuevoApe = $_POST['apellidos_input'];
+        $nuevoEmail = $_POST['email_input'];
+
+        $sql_update = "UPDATE usuarios SET usuario = :u, nombre = :n, apellidos = :a, email = :e WHERE id = :id";
+        $stmt_update = $pdo->prepare($sql_update);
+        $stmt_update->execute([
+            ':u' => $nuevoUser,
+            ':n' => $nuevoNom,
+            ':a' => $nuevoApe,
+            ':e' => $nuevoEmail,
+            ':id' => $idUsuario
+        ]);
+
+        $_SESSION['usuario'] = $nuevoUser;
+        $usuarioLogeado = $nuevoUser;
+    }
+
+    $sql = "SELECT * FROM usuarios WHERE id = :id";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([':id' => $idUsuario]);
+    $datos = $stmt->fetch(PDO::FETCH_ASSOC);
+} else {
+    header("Location: ../html/inicioSesion.html");
+    exit;
 }
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Competiciones</title>
+    <title>Información del Usuario</title>
     <link rel="stylesheet" href="../css/informacionDelUsuario.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
@@ -42,7 +71,7 @@ if (isset($_SESSION['usuario'])) {
                     echo "<a class='enlace' href='panelAdministrador.php'><i class='fa-solid fa-gear'></i> Panel Admin</a>";
                 } 
                 else {
-                    echo "<a class='enlace' href='informacionDelUsuario.php'><i class='fa-solid fa-address-card'></i> Mis Datos (" . $usuarioLogeado . ")</a>";
+                    echo "<a class='enlace' href='informacionDelUsuario.php'><i class='fa-solid fa-address-card'></i> Mis Datos (" . htmlspecialchars($usuarioLogeado) . ")</a>";
                 }
             } else {
                 echo "<a class='enlace' href='../html/inicioSesion.html'><i class='fa-solid fa-user'></i></a>";
@@ -60,25 +89,33 @@ if (isset($_SESSION['usuario'])) {
                     <i class="fa-solid fa-user"></i>
                 </div>
 
-                <div id="contenedorDatos">
+                <form id="contenedorDatos" action="informacionDelUsuario.php" method="POST">
                     <div class="datosUsuario">
                         <span>Usuario</span>
-                        <div class="cajaInfo">juanp_26</div>
+                        <div class="cajaInfo">
+                            <input type="text" name="usuario_input" value="<?php echo htmlspecialchars($datos['usuario'] ?? ''); ?>" required>
+                        </div>
                     </div>
 
                     <div class="datosUsuario">
                         <span>Nombre</span>
-                        <div class="cajaInfo">Juan</div>
+                        <div class="cajaInfo">
+                            <input type="text" name="nombre_input" value="<?php echo htmlspecialchars($datos['nombre'] ?? ''); ?>">
+                        </div>
                     </div>
 
                     <div class="datosUsuario">
                         <span>Apellidos</span>
-                        <div class="cajaInfo">Pérez García</div>
+                        <div class="cajaInfo">
+                            <input type="text" name="apellidos_input" value="<?php echo htmlspecialchars($datos['apellidos'] ?? ''); ?>">
+                        </div>
                     </div>
 
                     <div class="datosUsuario">
                         <span>Correo Electrónico</span>
-                        <div class="cajaInfo">juan.perez@gmail.com</div>
+                        <div class="cajaInfo">
+                            <input type="email" name="email_input" value="<?php echo htmlspecialchars($datos['email'] ?? ''); ?>">
+                        </div>
                     </div>
 
                     <div class="datosUsuario">
@@ -86,8 +123,8 @@ if (isset($_SESSION['usuario'])) {
                         <div class="cajaInfo">*******</div>
                     </div>
                     
-                    <button id="botonEditarPerfil">EDITAR PERFIL</button>
-                </div>
+                    <button type="submit" name="guardar_datos" id="botonEditarPerfil">GUARDAR CAMBIOS</button>
+                </form>
             </div>
         </div>
     </section>

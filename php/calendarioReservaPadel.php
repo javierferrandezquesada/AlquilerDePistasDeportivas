@@ -158,7 +158,7 @@ try {
         <div id="divCalendario">
             <h2>RESERVA TU PISTA</h2>
             
-            <form action="calendarioReservaTenis.php" method="get">
+            <form action="calendarioReservaPadel.php" method="get">
                 <div id="selectores">
                     
                     <div class="cajaSelector">
