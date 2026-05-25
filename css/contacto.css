@@ -157,73 +157,137 @@ iframe {
 
 
 #pieDePagina {
-    background-color: #181616; 
-    padding: 60px 20px 20px 20px;
-    margin-top: 50px;
-    font-family: 'Montserrat', sans-serif;
+    background-color: #1C1C1C; 
+    color: white;
+    padding: 60px 40px 30px 40px;
+    font-family: 'Lucida Sans', sans-serif;
+    margin-top: auto; 
 }
 
-#footerDiv {
+#footerDivPrincipal{
     display: flex;
-    justify-content: space-around; 
-    max-width: 1000px;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1200px;
     margin: 0 auto;
-    flex-wrap: wrap; 
-    gap: 30px;
 }
 
-.seccionesFooter {
-    flex: 1;
-    min-width: 200px; 
-    text-align: left;
+#footer-logo-img {
+    width: 80px;
+    border-radius: 10px;
+    margin-bottom: 10px;
 }
-
-.seccionesFooter h4 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: rgb(200, 199, 199);
-    margin-bottom: 15px;
-    text-transform: uppercase;
-}
-
-.seccionesFooter p {
-    font-size: 0.95rem;
-    color: #858484;
-    margin: 5px 0;
-    line-height: 1.5;
-}
-
-
-
-#lineaDivisoria {
-    border: 0;
-    border-top: 1px solid #333;
-    margin: 40px 0 20px 0;
-    width: 100%;
-}
-
-
-#finalFooter {
-    text-align: center;
-    font-size: 0.8rem;
-    color: #777;
-    padding-bottom: 10px;
-}
-
 
 #finalFooter p {
     font-size: 0.9rem;
     color: #bbb;
 }
 
+.columnasFooter h3 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
 
-@media (max-width: 768px) {
-    #footerDiv {
-        flex-direction: column;
-        text-align: center;
-    }
-    
-    .seccionesFooter {
-        text-align: center;
-    }
+.columnasFooter ul {
+    list-style: none;
+    padding: 0;
+}
+
+.columnasFooter ul li {
+    margin-bottom: 10px;
+}
+
+.columnasFooter ul li a {
+    text-decoration: none;
+    color: #ddd;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+
+.columnasFooter ul li a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+
+#lineaDivisoria {
+    border: 0;
+    border-top: 1px solid #333;
+    margin: 40px 0 20px 0;
+}
+
+#finalFooter {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #777;
+}
+
+#seccionFormulario {
+    max-width: 600px;
+    margin: 200px auto 60px auto; 
+    padding: 30px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#seccionFormulario h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #000000;
+}
+
+.formulario-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.grupo-formulario {
+    display: flex;
+    flex-direction: column;
+}
+
+.grupo-formulario label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333333;
+}
+
+
+.grupo-formulario input[type="text"],
+.grupo-formulario input[type="email"],
+.grupo-formulario textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+
+.contenedor-boton {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.contenedor-boton button {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.contenedor-boton button:hover {
+    background-color: #333333; 
 }
