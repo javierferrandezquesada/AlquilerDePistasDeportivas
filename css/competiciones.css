@@ -17,7 +17,7 @@ body{
 header{
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between; 
     flex-wrap: nowrap;
     box-sizing: border-box;
     position: fixed;
@@ -25,7 +25,7 @@ header{
      
     color: white;
     gap: 60px;
-    padding: 20px;
+    padding: 20px 60px;
 
     background-color: #1C1C1C;
     min-height: 60px;
@@ -35,9 +35,7 @@ header{
     font-weight: bold;
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     
-    
 }
-
 #iconoMenu {
     display: none;
     cursor: pointer;
@@ -45,8 +43,9 @@ header{
 
 #navegacion {
     display: flex;
-    gap: 100px; 
+    justify-content: space-between; 
     align-items: center;
+    width: 100%;
 }
 
 @media (max-width: 1200px) {
@@ -66,7 +65,7 @@ header{
     header {
         display: flex;
         justify-content: space-between;
-        padding: 10px 70px;
+        padding: 10px 60px;
         gap: 0;
     }
 }
@@ -423,4 +422,21 @@ header{
     text-align: center;
     font-size: 0.8rem;
     color: #777;
+}
+
+.zonaUsuario {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.enlaceLogout {
+    color: #ff4d4d;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease; 
+}
+
+.enlaceLogout:hover {
+    color: #ff1a1a; 
 }

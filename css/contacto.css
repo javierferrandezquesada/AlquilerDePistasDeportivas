@@ -19,7 +19,7 @@ body{
 header{
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between; 
     flex-wrap: nowrap;
     box-sizing: border-box;
     position: fixed;
@@ -27,7 +27,7 @@ header{
      
     color: white;
     gap: 60px;
-    padding: 20px;
+    padding: 20px 60px;
 
     background-color: #1C1C1C;
     min-height: 60px;
@@ -36,7 +36,6 @@ header{
     z-index: 1000;
     font-weight: bold;
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    
     
 }
 
@@ -47,8 +46,9 @@ header{
 
 #navegacion {
     display: flex;
-    gap: 100px; 
+    justify-content: space-between; 
     align-items: center;
+    width: 100%;
 }
 
 @media (max-width: 1200px) {
@@ -68,7 +68,7 @@ header{
     header {
         display: flex;
         justify-content: space-between;
-        padding: 10px 70px;
+        padding: 10px 60px;
         gap: 0;
     }
 }
@@ -247,21 +247,21 @@ iframe {
     gap: 15px;
 }
 
-.grupo-formulario {
+.grupoFormulario {
     display: flex;
     flex-direction: column;
 }
 
-.grupo-formulario label {
+.grupoFormulario label {
     font-weight: bold;
     margin-bottom: 5px;
     color: #333333;
 }
 
 
-.grupo-formulario input[type="text"],
-.grupo-formulario input[type="email"],
-.grupo-formulario textarea {
+.grupoFormulario input[type="text"],
+.grupoFormulario input[type="email"],
+.grupoFormulario textarea {
     width: 100%;
     padding: 10px;
     border: 1px solid #cccccc;
@@ -271,12 +271,12 @@ iframe {
 }
 
 
-.contenedor-boton {
+.contenedorBoton {
     text-align: center;
     margin-top: 10px;
 }
 
-.contenedor-boton button {
+.contenedorBoton button {
     background-color: #000000;
     color: #ffffff;
     padding: 12px 30px;
@@ -288,6 +288,23 @@ iframe {
     transition: background-color 0.3s ease;
 }
 
-.contenedor-boton button:hover {
+.contenedorBoton button:hover {
     background-color: #333333; 
+}
+
+.zonaUsuario {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.enlaceLogout {
+    color: #ff4d4d;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease; 
+}
+
+.enlaceLogout:hover {
+    color: #ff1a1a; 
 }
