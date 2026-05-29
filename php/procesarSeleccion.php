@@ -18,7 +18,7 @@ if ($idPista && $fecha && $hora) {
         $stmtCheck->execute($valuesCheck);
 
         if ($stmtCheck->fetch()) {
-            header("Location: calendarioReservaTenis.php?status=ya_reservado");
+            header("Location: reserva.php?status=ya_reservado");
             exit;
         }
 
@@ -65,5 +65,5 @@ if ($idPista && $fecha && $hora) {
     }
 }
 
-header("Location: calendarioReservaTenis.php");
+header("Location: reserva.php");
 exit;

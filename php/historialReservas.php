@@ -6,6 +6,7 @@ $loginCorrecto = false;
 $rolUsuario = 'usuario';
 $usuarioLogeado = null;
 $reservas = []; 
+$deportes = [];
 
 if (isset($_SESSION['usuario'])) {
     $loginCorrecto = true;
@@ -14,16 +15,57 @@ if (isset($_SESSION['usuario'])) {
     $idUsuario = $_SESSION['id_usuario']; 
 
     try {
+        $sqlDeportes = "SELECT * FROM deportes ORDER BY nombre ASC";
+        $stmtDeportes = $pdo->query($sqlDeportes);
+        $deportes = $stmtDeportes->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        $deportes = [];
+    }
+
+    $deporteFiltrado = isset($_GET['deporte']) && $_GET['deporte'] !== '' ? (int)$_GET['deporte'] : null;
+
+    $porPagina = 5;
+    $paginaActual = isset($_GET['pagina']) ? (int)$_GET['pagina'] : 1;
+    if ($paginaActual < 1) {
+        $paginaActual = 1;
+    }
+    $offset = ($paginaActual - 1) * $porPagina;
+
+    try {
+        $whereConditions = "WHERE r.id_usuario = :id_usuario";
+        $params = [':id_usuario' => $idUsuario];
+
+        if ($deporteFiltrado) {
+            $whereConditions .= " AND p.id_deporte = :id_deporte";
+            $params[':id_deporte'] = $deporteFiltrado;
+        }
+
+        $sqlCount = "SELECT COUNT(*) FROM reservas r LEFT JOIN pistas p ON r.id_pista = p.id $whereConditions";
+        $stmtCount = $pdo->prepare($sqlCount);
+        $stmtCount->execute($params);
+        $totalRegistros = $stmtCount->fetchColumn();
+        
+        $totalPaginas = ceil($totalRegistros / $porPagina);
+
         $sql = "SELECT r.*, d.nombre AS nombre_deporte 
                 FROM reservas r
                 LEFT JOIN pistas p ON r.id_pista = p.id
                 LEFT JOIN deportes d ON p.id_deporte = d.id
-                WHERE r.id_usuario = :id_usuario 
-                ORDER BY r.fecha DESC, r.hora_inicio DESC";
+                $whereConditions 
+                ORDER BY r.fecha DESC, r.hora_inicio DESC
+                LIMIT :limit OFFSET :offset";
                 
         $stmt = $pdo->prepare($sql);
-        $stmt->execute([':id_usuario' => $idUsuario]);
+        
+        foreach ($params as $key => $val) {
+            $stmt->bindValue($key, $val);
+        }
+        $stmt->bindValue(':limit', $porPagina, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+        
+        $stmt->execute();
         $reservas = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
     } catch (PDOException $e) {
         $reservas = [];
     }
@@ -75,6 +117,21 @@ if (isset($_SESSION['usuario'])) {
 
     <section id="seccionHistorial">
         <h1>Historial de reservas</h1>
+
+        <div class="contenedor-filtros">
+            <form method="GET" action="historialReservas.php">
+                <label for="deporte" class="label-filtro">Filtrar por deporte: </label>
+                <select name="deporte" id="deporte" class="select-filtro" onchange="this.form.submit()">
+                    <option value="">Todos</option>
+                    <?php foreach ($deportes as $dep): ?>
+                        <option value="<?php echo $dep['id']; ?>" <?php echo $deporteFiltrado == $dep['id'] ? 'selected' : ''; ?>>
+                            <?php echo htmlspecialchars($dep['nombre']); ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </form>
+        </div>
+
         <table id="tablaHistorial">
             <thead>
                 <tr>
@@ -93,12 +150,28 @@ if (isset($_SESSION['usuario'])) {
                             <td><?php echo htmlspecialchars($reserva['fecha']); ?></td>
                             <td><?php echo htmlspecialchars($reserva['hora_inicio'] . " - " . $reserva['hora_fin']); ?></td>
                             <td><?php echo htmlspecialchars($reserva['nombre_deporte']); ?></td>
-                            <td><?php echo htmlspecialchars($reserva['estado']); ?></td>
+                            <td><?php echo isset($reserva['estado']) ? htmlspecialchars($reserva['estado']) : ($reserva['pagado'] == 1 ? 'Pagado' : 'Pendiente'); ?></td>
                         </tr>
                     <?php endforeach; ?>
+                <?php else: ?>
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: #aaa;">No se encontraron reservas con los filtros aplicados.</td>
+                    </tr>
                 <?php endif; ?>
             </tbody>
         </table>
+
+        <?php if (isset($totalPaginas) && $totalPaginas > 1): ?>
+            <div class="paginacion">
+                <?php for ($i = 1; $i <= $totalPaginas; $i++): ?>
+                    <a href="historialReservas.php?pagina=<?php echo $i; ?><?php echo $deporteFiltrado ? '&deporte=' . $deporteFiltrado : ''; ?>" 
+                       class="<?php echo $paginaActual == $i ? 'active' : ''; ?>">
+                        <?php echo $i; ?>
+                    </a>
+                <?php endfor; ?>
+            </div>
+        <?php endif; ?>
+
     </section>
 
     <footer id="pieDePagina">
@@ -111,7 +184,6 @@ if (isset($_SESSION['usuario'])) {
                     <li><a href="calendarioReservaFutbol.php">Fútbol</a></li>
                 </ul>
             </div>
-
             <div class="columnasFooter">
                 <h3>Club</h3>
                 <ul>
@@ -120,7 +192,6 @@ if (isset($_SESSION['usuario'])) {
                     <li><a href="contacto.php">Contacto</a></li>
                 </ul>
             </div>
-
             <div class="columnasFooter">
                 <h3>Redes Sociales</h3>
                 <ul>
@@ -129,7 +200,6 @@ if (isset($_SESSION['usuario'])) {
                     <li><a href="">Twitter (X)</a></li>
                 </ul>
             </div>
-
             <div class="columnasFooter">
                 <h3>Legal</h3>
                 <ul>
@@ -138,9 +208,7 @@ if (isset($_SESSION['usuario'])) {
                 </ul>
             </div>
         </div>
-
         <hr id="lineaDivisoria">
-
         <div id="finalFooter">
             <p>2026 © Tu Club Deportivo. Todos los derechos reservados.</p>
         </div>

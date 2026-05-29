@@ -256,3 +256,116 @@ header{
 .enlaceLogout:hover {
     color: #ff1a1a; 
 }
+
+.contenedor-filtros {
+    width: 80%;
+    max-width: 1000px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.contenedor-filtros form {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #1e1e1e;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.label-filtro {
+    color: #ddd;
+    font-family: 'Lucida Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.select-filtro {
+    background-color: #2a2a2a;
+    color: white;
+    border: 1px solid #444;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-family: 'Lucida Sans', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+
+.select-filter:hover, .select-filtro:focus {
+    border-color: #d4fc79;
+    box-shadow: 0 0 8px rgba(212, 252, 121, 0.2);
+}
+
+
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 35px;
+    margin-bottom: 20px;
+}
+
+.paginacion a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 6px;
+    text-decoration: none;
+    color: #bbb;
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-family: 'Lucida Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.paginacion a:hover {
+    color: #121212;
+    background-color: #d4fc79;
+    border-color: #d4fc79;
+    transform: translateY(-3px);
+}
+
+.paginacion a.active {
+    color: #121212;
+    background-color: #d4fc79;
+    border-color: #d4fc79;
+    cursor: default;
+    pointer-events: none; 
+    box-shadow: 0 0 15px rgba(212, 252, 121, 0.4);
+}
+
+
+@media (max-width: 768px) {
+    .contenedor-filtros {
+        width: 100%;
+    }
+    
+    .contenedor-filtros form {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .select-filtro {
+        width: 100%;
+    }
+
+    .paginacion a {
+        min-width: 35px;
+        height: 35px;
+        font-size: 0.85rem;
+    }
+}

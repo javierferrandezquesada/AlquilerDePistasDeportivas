@@ -14,10 +14,18 @@ if (isset($_SESSION['usuario'])) {
     $idUsuario = $_SESSION['id_usuario'];
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['guardar_datos'])) {
-        $nuevoUser = $_POST['usuario_input'];
-        $nuevoNom = $_POST['nombre_input'];
-        $nuevoApe = $_POST['apellidos_input'];
-        $nuevoEmail = $_POST['email_input'];
+        $nuevoUser = trim($_POST['usuario_input']);
+        $nuevoNom = trim($_POST['nombre_input']);
+        $nuevoApe = trim($_POST['apellidos_input']);
+        $nuevoEmail = trim($_POST['email_input']);
+
+        if (empty($nuevoUser) || empty($nuevoNom) || empty($nuevoApe) || empty($nuevoEmail)) {
+            echo "<script>
+                    alert('Error: No puedes dejar ningún campo vacío.');
+                    window.location.href = 'informacionDelUsuario.php';
+                  </script>";
+            exit;
+        }
 
         $sql_update = "UPDATE usuarios SET usuario = :u, nombre = :n, apellidos = :a, email = :e WHERE id = :id";
         $stmt_update = $pdo->prepare($sql_update);
@@ -31,6 +39,12 @@ if (isset($_SESSION['usuario'])) {
 
         $_SESSION['usuario'] = $nuevoUser;
         $usuarioLogeado = $nuevoUser;
+        
+        echo "<script>
+                alert('¡Datos actualizados correctamente!');
+                window.location.href = 'informacionDelUsuario.php';
+              </script>";
+        exit;
     }
 
     $sql = "SELECT * FROM usuarios WHERE id = :id";
@@ -42,7 +56,6 @@ if (isset($_SESSION['usuario'])) {
     exit;
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
