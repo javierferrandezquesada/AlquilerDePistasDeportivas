@@ -60,22 +60,51 @@ if (isset($_SESSION['usuario'])) {
                 <p>Ponte en contacto con nosotros.</p>
                 <p>Estamos listos para ayudarte a resolver cualquier problema.</p>
             </h3>
-            <div style="margin-top: 25px;">
-                <a href="formularioContacto.php" class="enlace" style="background-color: #000; color: #fff; padding: 12px 24px; border-radius: 5px; text-decoration: none; font-weight: bold; inline-block;">
-                    <i class="fa-solid fa-envelope"></i> Escríbenos un mensaje
-                </a>
-            </div>
         </div>
-        <div id="mapa">
-            <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6275.9085012753085!2d-0.899928564220849!3d38.14125675809485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd63a2b24407b29d%3A0x7a34132b74be4995!2sPolideportivo%20Municipal%20'Las%20Balsas'!5e0!3m2!1ses!2ses!4v1771158766516!5m2!1ses!2ses" 
-                width="600" 
-                height="450" 
-                style="border:0;"
-                allowfullscreen="" 
-                loading="lazy" 
-                referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
+
+        <div id="contenedorContacto">
+            
+            <div id="seccionFormulario">
+                <h2>Formulario de Contacto</h2>
+                
+                <form action="procesarContacto.php" method="POST" class="formulario-contacto">
+                    <div class="grupoFormulario">
+                        <label for="nombre">Nombre Completo:</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+
+                    <div class="grupoFormulario">
+                        <label for="correo">Correo Electrónico:</label>
+                        <input type="email" id="correo" name="correo" required>
+                    </div>
+
+                    <div class="grupoFormulario">
+                        <label for="asunto">Asunto:</label>
+                        <input type="text" id="asunto" name="asunto" required>
+                    </div>
+
+                    <div class="grupoFormulario">
+                        <label for="mensaje">Mensaje:</label>
+                        <textarea id="mensaje" name="mensaje" rows="6" required></textarea>
+                    </div>
+
+                    <div class="contenedorBoton">
+                        <button type="submit">Enviar Mensaje</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="mapa">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6275.9085012753085!2d-0.899928564220849!3d38.14125675809485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd63a2b24407b29d%3A0x7a34132b74be4995!2sPolideportivo%20Municipal%20'Las%20Balsas'!5e0!3m2!1ses!2ses!4v1771158766516!5m2!1ses!2ses" 
+                    width="600" 
+                    height="450" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
         </div>
     </section>
     

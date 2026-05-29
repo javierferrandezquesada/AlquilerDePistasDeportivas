@@ -112,9 +112,8 @@ try {
 }
 ?>
 
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -217,7 +216,8 @@ try {
                 <div class="dia">DOM<br><small><?php echo date('d/m', strtotime($fechasSemana[7])); ?></small></div>
 
                 <?php
-
+                $hoyStr = date('Y-m-d');
+                $horaActualStr = date('H:i');
                 for ($h = 9; $h <= 21; $h++) {
                     $horaStr = sprintf('%02d:00', $h);
                     echo "<div class='hora'>$horaStr</div>";
@@ -225,7 +225,7 @@ try {
                     for ($d = 1; $d <= 7; $d++) {
                         $fechaDia = $fechasSemana[$d];
 
-                        if (isset($reservasOcupadas[$fechaDia][$horaStr])) {
+                        if (isset($reservasOcupadas[$fechaDia][$horaStr]) || $fechaDia < $hoyStr || ($fechaDia == $hoyStr && $horaStr <= $horaActualStr)) {
                             echo "<div class='reservado'>Ocupado</div>";
                         } else {
                             echo "<div class='disponible'>";
