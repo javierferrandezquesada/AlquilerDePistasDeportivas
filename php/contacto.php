@@ -67,6 +67,12 @@ if (isset($_SESSION['usuario'])) {
             <div id="seccionFormulario">
                 <h2>Formulario de Contacto</h2>
                 
+                <?php if (isset($_GET['status']) && $_GET['status'] == 'success'): ?>
+                    <div class="alert-success">¡Mensaje enviado correctamente! Nos pondremos en contacto contigo pronto.</div>
+                <?php elseif (isset($_GET['status']) && $_GET['status'] == 'error'): ?>
+                    <div class="alert-error">Hubo un error al enviar el mensaje o faltan campos. Inténtalo de nuevo.</div>
+                <?php endif; ?>
+                
                 <form action="procesarContacto.php" method="POST" class="formulario-contacto">
                     <div class="grupoFormulario">
                         <label for="nombre">Nombre Completo:</label>
@@ -122,7 +128,7 @@ if (isset($_SESSION['usuario'])) {
                 <h3>Club</h3>
                 <ul>
                     <li><a href="index.php">Sobre nosotros</a></li>
-                    <li><a href="../html/competiciones.html">Competiciones</a></li>
+                    <li><a href="competiciones.php">Competiciones</a></li>
                     <li><a href="contacto.php">Contacto</a></li>
                 </ul>
             </div>

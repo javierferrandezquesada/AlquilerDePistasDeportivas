@@ -1,4 +1,11 @@
 <?php
+session_start();
+
+if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'admin') {
+    header('Location: index.php');
+    exit();
+}
+
 include 'conexion.php';
 
 $nombreDeporte = isset($_POST["nombreDeporte"]) ? $_POST["nombreDeporte"] : null;
