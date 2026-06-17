@@ -172,6 +172,15 @@ if (isset($_SESSION['usuario'])) {
             </div>
         <?php endif; ?>
 
+        <div class="contenedor-exportar">
+            <a href="exportarExcel.php?deporte=<?php echo $deporteFiltrado; ?>" class="btn-exportar btn-excel">
+                <i class="fa-solid fa-file-excel"></i> Exportar a Excel
+            </a>
+            <a href="exportarPDF.php?deporte=<?php echo $deporteFiltrado; ?>" class="btn-exportar btn-pdf">
+                <i class="fa-solid fa-file-pdf"></i> Exportar a PDF
+            </a>
+        </div>
+
     </section>
 
     <footer id="pieDePagina">
